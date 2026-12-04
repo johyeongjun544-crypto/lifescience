@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세포호흡과 광합성 개념 퀴즈</title>
+<style>
+:root{
+  --bg:#f4f6f3; --card:#ffffff; --ink:#1d2621; --muted:#69736d; --line:#e2e7e1;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#c62828; --bad-soft:#fdecec;
+  --primary:#1f6f4a; --primary-ink:#ffffff; --c:#1f6f4a;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;align-items:center;gap:14px;margin:6px 0 18px}
+.logo{width:48px;height:48px;border-radius:14px;flex:none;
+  background:linear-gradient(135deg,#e0702f 0 50%,#2f9e5b 50% 100%);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+header h1{font-size:22px;margin:0;letter-spacing:-.3px}
+header p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+h2.sec{font-size:15px;margin:4px 0 10px;color:#33403a}
+h2.sec + *{margin-bottom:18px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.topic{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 14px 12px 38px;
+  border:1.5px solid var(--line);border-radius:12px;position:relative;background:#fff;transition:.15s}
+.topic .dot{position:absolute;left:14px;top:16px;width:14px;height:14px;border-radius:4px;border:2px solid var(--c)}
+.topic.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff)}
+.topic.on .dot{background:var(--c)}
+.topic.on .dot::after{content:"";position:absolute;left:3px;top:0px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tname{font-weight:700;font-size:14.5px}
+.tmeta{font-size:12.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;background:#fff;transition:.15s}
+.chip.on{border-color:var(--primary);background:var(--primary);color:#fff;font-weight:600}
+.row-end{display:flex;justify-content:flex-end;margin-top:-8px;margin-bottom:12px}
+.link{all:unset;cursor:pointer;color:var(--muted);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--ink)}
+.btn{all:unset;cursor:pointer;padding:11px 20px;border-radius:12px;font-weight:700;font-size:15px;
+  border:1.5px solid var(--line);background:#fff;text-align:center;transition:.15s}
+.btn:hover{border-color:#b9c3bc}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.startbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-top:14px;border-top:1px dashed var(--line)}
+.avail{font-size:14px;color:var(--muted)}
+.avail b{color:var(--ink)}
+.note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:#fff8ec;border-color:#f3dcb3}
+.note .nt{font-size:14.5px}
+.note .nt b{color:#b45309}
+details{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#fff}
+details summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";color:var(--c)}
+details[open] summary::before{content:"▾ "}
+details ul{margin:8px 0 2px;padding-left:20px;font-size:14px}
+details li{margin:4px 0}
+.src{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* quiz */
+.quiz{border-top:5px solid var(--c)}
+.qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 80%,#000);
+  font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px}
+.qtype{font-size:12.5px;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.count{margin-left:auto;font-weight:700;font-size:14px;color:#33403a}
+.bar{height:7px;background:#edf0ec;border-radius:99px;margin:12px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .3s}
+.scoreline{font-size:13px;color:var(--muted)}
+.scoreline b{color:var(--ink)}
+.qtext{font-size:18.5px;line-height:1.55;margin:16px 0 16px;letter-spacing:-.2px;word-break:keep-all}
+.qtext u{text-underline-offset:4px;text-decoration-thickness:2px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15.5px;transition:.12s;word-break:keep-all}
+.opt:hover:not([disabled]){border-color:var(--c);background:color-mix(in srgb,var(--c) 5%,#fff)}
+.opt .num{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-size:12.5px;font-weight:700;background:#eef1ed;color:#4b5650;margin-top:1px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .num{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .num{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.oxb{all:unset;cursor:pointer;text-align:center;padding:20px 0;border-radius:14px;border:2px solid var(--line);
+  font-size:34px;font-weight:800;background:#fff;transition:.12s}
+.oxb.o{color:#2563eb}.oxb.x{color:#dc2626}
+.oxb:hover:not([disabled]){transform:translateY(-1px);border-color:#b9c3bc}
+.oxb.right{border-color:var(--ok);background:var(--ok-soft)}
+.oxb.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.oxb[disabled]{cursor:default}
+.sa{display:flex;gap:8px}
+.sa input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;outline:none}
+.sa input:focus{border-color:var(--c)}
+.sa input.right{border-color:var(--ok);background:var(--ok-soft)}
+.sa input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.hintrow{margin-top:10px;font-size:14px;color:var(--muted)}
+.hintbox{display:inline-block;margin-left:8px;font-weight:700;letter-spacing:2px;color:#4b5650}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;border:1.5px solid;animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.fb.ok{background:var(--ok-soft);border-color:#a7dcb9}
+.fb.bad{background:var(--bad-soft);border-color:#f2b8b8}
+.fbh{font-weight:800;font-size:16px;margin-bottom:4px}
+.fb.ok .fbh{color:var(--ok)}.fb.bad .fbh{color:var(--bad)}
+.ans{font-size:14.5px;margin-bottom:4px}
+.exp{font-size:14.5px;color:#2d3832;word-break:keep-all}
+.page{font-size:12.5px;color:var(--muted);margin-top:6px}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.hidden{visibility:hidden}
+.kbd{font-size:12px;color:var(--muted);margin-top:10px}
+.kbd kbd{font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fafbfa}
+
+/* result */
+.res-head{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--primary) calc(var(--p)*1%),#e8ece7 0);display:grid;place-items:center}
+.ring > div{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font-size:26px;line-height:1}
+.ring span{font-size:12px;color:var(--muted)}
+.res-msg h3{margin:0 0 4px;font-size:19px}
+.res-msg p{margin:0;color:var(--muted);font-size:14.5px}
+.tb{margin-top:18px}
+.tbrow{display:grid;grid-template-columns:minmax(120px,210px) 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}
+.tbbar{height:10px;background:#edf0ec;border-radius:99px;overflow:hidden}
+.tbbar i{display:block;height:100%;border-radius:99px}
+.tbrow .v{text-align:right;color:var(--muted)}
+.wrong-item{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 14px;margin:10px 0;background:#fff}
+.wrong-item .wq{font-weight:600;font-size:14.5px;word-break:keep-all}
+.wrong-item .wa{font-size:13.5px;margin-top:6px}
+.wrong-item .wa .mine{color:var(--bad)}
+.wrong-item .wa .cor{color:var(--ok);font-weight:700}
+.wrong-item .we{font-size:13.5px;color:#46524b;margin-top:4px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.qtype.lvl{background:#fff4e5;border-color:#f3c98b;color:#b45309;font-weight:700}
+.chip .cnt{font-size:12px;opacity:.75;margin-left:2px}
+.help{font-size:12.5px;color:var(--muted);margin:-10px 0 18px}
+@media (max-width:520px){
+  .qtext{font-size:17px}
+  .tbrow{grid-template-columns:110px 1fr 54px}
+  header h1{font-size:19px}
+  .card{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Ⅲ</div>
+    <div>
+      <h1>세포호흡과 광합성 개념 퀴즈</h1>
+      <p id="subtitle">첨부 교재 「세포와 물질대사」 Ⅲ단원 기반</p>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+/* ===================== 단원 정보 ===================== */
+const TOPICS = {
+  mt:  {name:'세포호흡⑴ 구조·개요·해당 과정',   range:'p.115~119', color:'#e0702f'},
+  tc:  {name:'세포호흡⑵ TCA·산화적 인산화·ATP', range:'p.119~124', color:'#c2410c'},
+  fe:  {name:'발효',                           range:'p.135~148', color:'#b7791f'},
+  ps1: {name:'광합성⑴ 엽록체·색소·개요',        range:'p.156~162', color:'#2f9e5b'},
+  lr:  {name:'광합성⑵ 명반응',                 range:'p.166~173', color:'#0f9488'},
+  cv:  {name:'광합성⑵ 캘빈회로',               range:'p.170~178', color:'#4f6bd8'},
+  cp:  {name:'광합성·세포호흡 비교·과학사',      range:'p.172~187', color:'#7c3aed'}
+};
+const TYPE_NAME = {mc:'객관식', ox:'O / X', sa:'단답형'};
+const LEVEL_NAME = {1:'기본', 2:'심화(촘촘)'};
+
+/* ===================== 핵심 개념 요약 ===================== */
+const SUMMARY = {
+  mt:[
+    '마이토콘드리아: 외막·내막의 이중막. 외막과 내막 사이 = 막사이공간, 내막 안쪽 = 바탕질(기질)',
+    '내막: 주름진 크리스타(표면적 증가), 전자전달효소·ATP 합성효소 / 바탕질: DNA·라이보솜·TCA 회로 효소 → 스스로 증식 가능',
+    '세포호흡: C₆H₁₂O₆ + 6O₂ + 6H₂O → 6CO₂ + 12H₂O + 에너지(ATP의 화학 에너지 + 열). 포도당은 산화, O₂는 환원',
+    '장소: 해당 과정(세포질) → 피루브산의 산화·TCA 회로(바탕질) → 산화적 인산화(내막)',
+    '해당 과정: 포도당 → 과당 2인산(ATP 2 소모, 에너지 증가) → 피루브산 2(NADH 2·ATP 4 생성, 에너지 감소) ⇒ 순생성 2ATP',
+    '해당 과정은 O₂를 직접 쓰지 않고 CO₂도 방출하지 않음. 방출된 에너지의 대부분은 피루브산에 남음',
+    '조효소: NAD⁺(세포질·바탕질), FAD(바탕질), NADP⁺(스트로마) / 인산화: 기질수준인산화·산화적 인산화·광인산화'
+  ],
+  tc:[
+    '피루브산(C₃) → 아세틸조효소 A(C₂): CO₂ 1, NADH 1 (카복실기제거효소·탈수소효소, 조효소 A와 결합)',
+    'TCA 회로: 아세틸조효소 A + 옥살아세트산(C₄) → 시트르산(C₆) → 5탄소 화합물 → … → 옥살아세트산',
+    '시트르산 → 5탄소 화합물: CO₂ 1, NADH 1 / 5탄소 화합물 → 옥살아세트산: CO₂ 1, NADH 2, FADH₂ 1, ATP 1',
+    '피루브산 1분자당 CO₂ 3, NADH 4, FADH₂ 1, ATP 1 (포도당 1분자 기준 6CO₂, 8NADH, 2FADH₂, 2ATP)',
+    '전자전달계: 전자 친화력이 낮은 것 → 높은 것 순서로 배열, 최종 전자수용체 O₂ (NADH + H⁺ + ½O₂ → NAD⁺ + H₂O)',
+    '화학삼투: H⁺ 바탕질 → 막사이공간(능동수송), 막사이공간 → 바탕질(ATP 합성효소를 통한 촉진확산)',
+    '저해제: 전자 전달 저해제(기울기 형성 안 됨 → ATP 합성 안 됨), 짝풀림제(H⁺ 누출 → ATP 감소), ATP 합성효소 저해제(ATP 합성 안 됨)',
+    'ATP: 기질수준인산화 2 + 2, 산화적 인산화 28(10NADH × 2.5 + 2FADH₂ × 1.5) = 최대 32, 효율 32 × 7.3 ÷ 686 ≈ 34 %',
+    '호흡기질: 아미노산(탈아미노 → 피루브산·아세틸조효소 A·TCA 중간 산물), 글리세롤(해당 과정 중간 산물), 지방산(아세틸조효소 A). 호흡률 1.0 / 약 0.8 / 약 0.7'
+  ],
+  fe:[
+    '발효: 산소 없이 해당 과정만으로 ATP를 얻는 과정. 세포질에서 일어나며 포도당 1분자당 2ATP',
+    '과정 = 해당 과정 + NAD⁺ 재생성 과정. NADH가 NAD⁺로 돌아가야 해당 과정이 계속 일어남',
+    '젖산발효: C₆H₁₂O₆ → 2C₃H₆O₃(젖산) + 2ATP. 피루브산 → 젖산(CO₂ 없음), 최종 전자수용체 = 피루브산',
+    '알코올발효: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + 2ATP. 피루브산 → 아세트알데하이드(CO₂ 방출) → 에탄올, 최종 전자수용체 = 아세트알데하이드',
+    '발효에는 전자전달계·산화적 인산화·TCA 회로가 없고 FADH₂도 생기지 않음. 피루브산 이후 단계에서는 ATP가 생기지 않음',
+    '근육: O₂ 충분 → 산소호흡, 부족 → 젖산발효. 젖산은 간으로 가서 피루브산 → 산소호흡 또는 포도당 합성',
+    '발효관 실험: 조작변인 = 호흡기질 종류, 종속변인 = CO₂ 양. KOH를 넣으면 기체가 사라져 맹관부 수면 상승(CO₂ 확인)',
+    '이용: 김치·요구르트·치즈(젖산), 술·빵·바이오에탄올(알코올), 폐수 처리(메테인발효), 주방세제(젖산)'
+  ],
+  ps1:[
+    '엽록체: 이중막, 주로 잎살세포에 많음. 타이라코이드 막(광합성색소·전자전달계·ATP 합성효소), 그라나, 스트로마(효소·DNA·라이보솜)',
+    '외막은 마이토콘드리아·엽록체 모두 매끈. 엽록체 내막은 매끈하고, 주름(크리스타)은 마이토콘드리아에만 있음',
+    '세포내공생설: 산소를 쓰던 종속영양 원핵세포 → 마이토콘드리아, 광합성 원핵세포 → 엽록체',
+    '색소: 엽록소 a(모든 식물·조류, 중심), 엽록소 b, 카로티노이드(카로틴·잔토필, 빨강·주황·노랑, 보조색소·엽록소 보호)',
+    '흡수스펙트럼(색소의 빛 흡수율) vs 작용스펙트럼(파장별 광합성 속도). 청자색·적색에서 최대, 초록색에서도 약간 일어남',
+    '엥겔만: 프리즘 빛 + 해캄 + 산소세균 → 청자색·적색광 부위에 세균이 모임',
+    'TLC: 석유에터 : 아세톤 = 7 : 3, 전개율 = 원점~색소 ÷ 원점~용매 전선. 카로틴 0.987 > 엽록소 a(청록색) 0.5 > 엽록소 b(황록색) 0.475',
+    '6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O. 명반응(타이라코이드 막) → 탄소고정반응(스트로마). 벤슨: 빛 단계가 먼저'
+  ],
+  lr:[
+    '물의 광분해: H₂O → 2H⁺ + 2e⁻ + ½O₂ (O₂는 부산물, 전자는 NADP⁺로)',
+    '힐(1939): CO₂ 없이 빛 → O₂ 발생, 옥살산 철(Ⅲ)(Fe³⁺) → 옥살산 철(Ⅱ)(Fe²⁺) 환원 / 루벤(1941): 클로렐라, H₂¹⁸O → ¹⁸O₂',
+    '광계 = 반응 중심(반응 중심 색소 + 1차 전자수용체) + 안테나 색소(엽록소 + 보조색소). 광계 Ⅰ = P₇₀₀, 광계 Ⅱ = P₆₈₀ (엽록소 a 한 쌍)',
+    '비순환적 전자흐름: H₂O → P₆₈₀ → 전자전달계 → P₇₀₀ → NADP⁺. ATP·NADPH·O₂ 생성',
+    '순환적 전자흐름: P₇₀₀ → 전자전달계 → P₇₀₀. 광계 Ⅰ만, ATP만 생성(O₂·NADPH 없음)',
+    '광인산화: H⁺ 스트로마 → 타이라코이드 내부(능동수송), 내부 → 스트로마(ATP 합성효소). 타이라코이드 내부 pH가 더 낮음',
+    '야겐도르프(1966): 암실의 엽록체를 pH 4 → pH 8 용액으로 옮기자 ATP 합성 → H⁺ 농도 기울기만으로 ATP 합성'
+  ],
+  cv:[
+    '탄소고정: CO₂ 3 + RuBP(C₅) 3 → 6탄소 화합물 → 3PG(C₃) 6 — 효소 루비스코',
+    '3PG 환원: 3PG → BPGA(ATP에서 인산기) → PGAL(NADPH에서 전자) — ATP·NADPH 사용',
+    'RuBP 재생: PGAL 6 중 1은 포도당 합성, 5는 RuBP 3으로 — ATP만 사용',
+    '포도당 1분자: CO₂ 6, ATP 18, NADPH 12 (ATP : NADPH = 3 : 2)',
+    '3PG(탄소 3·인산기 1), PGAL(탄소 3·인산기 1), RuBP(탄소 5·인산기 2)',
+    '빛 차단 → 3PG 증가·RuBP 감소 / CO₂ 차단 → RuBP 증가·3PG 감소',
+    '캘빈·벤슨(1956): 클로렐라, ¹⁴CO₂, 종이 크로마토그래피. 3초 → 3PG만 표지, 30초 → 여러 물질'
+  ],
+  cp:[
+    '광합성 = 동화작용(빛 → 화학 에너지), 세포호흡 = 이화작용(포도당의 화학 에너지 → ATP)',
+    '조효소: 광합성 NADP⁺ / 세포호흡 NAD⁺·FAD. ATP 합성: 광인산화 / 기질수준인산화·산화적 인산화',
+    '전자공여체: H₂O / NADH·FADH₂ · 최종 전자수용체: NADP⁺ / O₂ · 전자흐름: 비순환+순환 / 비순환만',
+    'H⁺ 농도 높은 곳: 타이라코이드 내부 / 막사이공간 · ATP 합성 쪽: 스트로마 / 바탕질',
+    '과학사: 헬몬트(1648) 물 → 프리스틀리(1772) 공기 정화 → 잉엔하우스(1779) 빛 → 소쉬르(1804) CO₂ + 물 → 작스(1864) 녹말',
+    '힐(1939) → 루벤(1941) → 아논(1954) 빛 → ATP → 캘빈·벤슨(1956) 3PG → 야겐도르프(1966) H⁺ 기울기'
+  ]
+};
+
+/* ===================== 문제 은행 =====================
+   k: mc(객관식, o[0]이 정답 → 출제 시 섞음) / ox(a: true=O) / sa(단답형, a: 인정 답 목록, 숫자면 숫자 비교)
+   lv: 1 기본(생략 시) / 2 심화(촘촘한 세부 개념)
+   p: 교재 쪽수 */
+const RAW = {
+mt:[
+ {k:'mc',q:'세포호흡의 세 단계 중 <b>해당 과정</b>이 일어나는 장소는?',o:['세포질','마이토콘드리아 바탕질','마이토콘드리아 내막','마이토콘드리아 막사이공간'],e:'해당 과정은 세포질, 피루브산의 산화 및 TCA 회로는 마이토콘드리아 바탕질, 산화적 인산화는 마이토콘드리아 내막에서 일어난다.',p:117},
+ {k:'mc',q:'<b>피루브산의 산화 및 TCA 회로</b>가 일어나는 장소는?',o:['마이토콘드리아 바탕질','세포질','마이토콘드리아 내막','마이토콘드리아 외막'],e:'바탕질에는 TCA 회로에 관여하는 여러 효소가 있다.',p:117},
+ {k:'mc',q:'<b>산화적 인산화</b>가 일어나는 장소는?',o:['마이토콘드리아 내막','마이토콘드리아 바탕질','세포질','마이토콘드리아 외막'],e:'내막에 전자전달효소(전자전달계)와 ATP 합성효소가 있어 산화적 인산화가 일어난다.',p:117},
+ {k:'sa',q:'마이토콘드리아 내막이 안쪽으로 접혀 들어가 형성한 주름진 구조의 이름은?',a:['크리스타'],e:'크리스타는 내막의 표면적을 넓혀 세포호흡이 효율적으로 일어나게 한다.',p:116},
+ {k:'mc',q:'마이토콘드리아 <b>바탕질</b>에 들어 있는 것이 <u>아닌</u> 것은?',o:['ATP 합성효소','DNA','라이보솜','TCA 회로에 관여하는 효소'],e:'ATP 합성효소와 전자전달효소는 내막에 있다. 바탕질에는 DNA와 라이보솜이 있어 마이토콘드리아는 스스로 단백질을 합성하고 증식할 수 있다.',p:116},
+ {k:'ox',q:'세포호흡에서 포도당은 산화되어 이산화 탄소가 되고, 산소는 환원되어 물이 된다.',a:true,e:'세포호흡은 산화환원반응이며, 산화와 환원은 항상 동시에 일어난다.',p:116},
+ {k:'ox',q:'간세포·골격근세포처럼 에너지를 많이 소비하는 세포일수록 마이토콘드리아가 많이 들어 있다.',a:true,e:'에너지를 많이 소비하는 세포일수록 ATP를 많이 만들어야 하므로 마이토콘드리아 수가 많다.',p:116},
+ {k:'ox',q:'해당 과정에서는 산소가 직접 사용되지 않으므로 산소가 없어도 해당 과정이 일어난다.',a:true,e:'해당 과정은 O₂를 직접 사용하지 않는다. 그래서 발효에서도 해당 과정이 일어난다.',p:118},
+ {k:'ox',q:'해당 과정에서 이산화 탄소가 방출된다.',a:false,e:'포도당(C₆)의 탄소는 모두 피루브산(C₃) 2분자로 전환되므로 해당 과정에서는 CO₂가 방출되지 않는다.',p:118},
+ {k:'mc',q:'포도당 1분자가 해당 과정을 거칠 때 <b>순생성</b>되는 ATP는 몇 분자인가?',o:['2분자','4분자','6분자','0분자'],e:'ATP 소모 단계에서 2분자를 쓰고, ATP 생성 단계에서 4분자를 만들므로 순생성량은 2ATP이다.',p:118},
+ {k:'mc',q:'해당 과정의 ATP 소모 단계에서 포도당이 ATP 2분자를 소모하여 전환되는 물질은?',o:['과당 2인산','피루브산','아세틸조효소 A','시트르산'],e:'포도당 1분자 → 과당 2인산 1분자 (ATP 2분자 소모). 이후 과당 2인산이 피루브산 2분자로 분해된다.',p:118},
+ {k:'mc',q:'포도당 1분자가 해당 과정을 거쳐 생성되는 물질로 옳은 것은?',o:['피루브산 2분자, NADH 2분자, ATP 2분자(순생성)','피루브산 1분자, NADH 2분자, ATP 2분자(순생성)','피루브산 2분자, FADH₂ 2분자, ATP 4분자(순생성)','피루브산 2분자, NADH 4분자, CO₂ 2분자'],e:'해당 과정: 포도당 1분자당 피루브산 2, NADH 2, ATP 2(순생성).',p:118},
+ {k:'sa',q:'효소의 작용으로 기질에 결합해 있던 인산기가 ADP로 전달되어 ATP가 합성되는 과정은?',a:['기질수준인산화'],e:'해당 과정과 TCA 회로에서 ATP는 기질수준인산화로 생성된다.',p:118},
+ {k:'sa',q:'기질에서 수소 이온(H⁺)과 전자(e⁻)를 떼어 내어 기질을 산화하는 반응을 촉매하는 효소는?',a:['탈수소효소'],e:'탈수소효소의 작용으로 NAD⁺가 H⁺과 고에너지 전자를 받아 NADH로 환원된다.',p:118},
+ {k:'mc',q:'마이토콘드리아에서 외막과 내막 사이의 공간을 무엇이라 하는가?',o:['막사이공간','바탕질(기질)','크리스타','스트로마'],e:'외막과 내막 사이는 막사이공간, 내막 안쪽 공간은 바탕질(기질)이다. 스트로마는 엽록체의 공간이다.',p:116},
+ {k:'sa',q:'마이토콘드리아 내막 안쪽의 공간으로, TCA 회로 효소·DNA·라이보솜이 있는 곳은?',a:['바탕질','기질','마이토콘드리아 바탕질'],e:'바탕질(기질)에서 피루브산의 산화와 TCA 회로가 일어난다.',p:116},
+ {k:'mc',q:'마이토콘드리아 <b>내막</b>에 있는 것으로 옳은 것은?',o:['전자전달효소와 ATP 합성효소','DNA와 라이보솜','TCA 회로에 관여하는 효소','광합성색소'],e:'내막에는 전자전달효소, ATP 합성효소 등이 있어 산화적 인산화에 의한 ATP 합성이 일어난다.',p:116},
+ {k:'ox',lv:2,q:'마이토콘드리아는 자체 DNA와 라이보솜이 있어 DNA를 복제하고 단백질을 합성하며 스스로 증식할 수 있다.',a:true,e:'바탕질에 DNA와 라이보솜이 있기 때문이다.',p:116},
+ {k:'ox',lv:2,q:'마이토콘드리아의 <b>외막</b>이 안쪽으로 접혀 들어가 크리스타를 형성한다.',a:false,e:'크리스타는 「내막」이 안쪽으로 접혀 형성한 구조이며, 외막은 매끈하다.',p:116},
+ {k:'mc',q:'교재에 제시된 세포호흡의 화학 반응식으로 옳은 것은?',o:['C₆H₁₂O₆ + 6O₂ + 6H₂O → 6CO₂ + 12H₂O + 에너지','6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O','C₆H₁₂O₆ + 6CO₂ → 6O₂ + 12H₂O + 에너지','C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + 에너지'],e:'두 번째 식은 광합성, 네 번째 식은 알코올발효이다.',p:116},
+ {k:'mc',q:'세포호흡 과정에서 포도당의 화학 에너지는 무엇으로 전환되는가?',o:['ATP의 화학 에너지와 열','빛에너지','NADPH의 화학 에너지만','포도당의 위치 에너지'],e:'포도당의 화학 에너지는 ATP의 화학 에너지와 열로 전환된다.',p:116},
+ {k:'mc',q:'세포호흡의 세 단계를 진행 순서대로 바르게 나열한 것은?',o:['해당 과정 → 피루브산의 산화 및 TCA 회로 → 산화적 인산화','해당 과정 → 산화적 인산화 → 피루브산의 산화 및 TCA 회로','피루브산의 산화 → 해당 과정 → TCA 회로','TCA 회로 → 해당 과정 → 산화적 인산화'],e:'포도당은 세포질에서 피루브산으로 분해된 뒤, 마이토콘드리아에서 산화·TCA 회로·산화적 인산화를 거쳐 CO₂와 물이 된다.',p:116},
+ {k:'ox',lv:2,q:'세포호흡은 유기물을 환원시켜 에너지를 방출하는 반응이다.',a:false,e:'세포호흡은 포도당과 같은 유기물을 「산화」·분해하여 에너지를 방출하는 반응이다.',p:116},
+ {k:'sa',q:'물질이 전자를 잃거나 산소를 얻는 반응을 무엇이라 하는가?',a:['산화'],e:'반대로 전자를 얻거나 산소를 잃는 반응은 환원이다.',p:115},
+ {k:'ox',q:'화학 반응에서 산화와 환원은 항상 동시에 일어난다.',a:true,e:'어떤 물질이 전자를 잃고 산화되면, 다른 물질이 그 전자를 받아 환원된다.',p:116},
+ {k:'mc',lv:2,q:'해당 과정의 <b>ATP 생성 단계</b>(과당 2인산 1분자 → 피루브산 2분자)에서 생성되는 물질은?',o:['NADH 2분자, ATP 4분자','NADH 2분자, ATP 2분자','NADH 4분자, ATP 4분자','FADH₂ 2분자, ATP 4분자'],e:'ATP 생성 단계에서 NADH 2, ATP 4가 생기고, 소모 단계의 2ATP를 빼면 순생성은 2ATP이다.',p:118},
+ {k:'ox',lv:2,q:'해당 과정에서 포도당이 과당 2인산으로 되는 구간에서는 ATP 2분자가 생성되어 물질의 에너지가 감소한다.',a:false,e:'이 구간에서는 ATP 2분자가 「소모」되어 포도당이 과당 2인산으로 활성화되므로 에너지가 「증가」한다.',p:118},
+ {k:'ox',lv:2,q:'과당 2인산이 피루브산 2분자로 분해되는 구간에서는 방출된 에너지의 일부가 NADH와 ATP에 저장되므로 에너지가 감소한다.',a:true,e:'이 구간에서 NADH 2분자와 ATP 4분자가 생성된다.',p:118},
+ {k:'mc',lv:2,q:'해당 과정의 에너지 변화로 볼 때, 1분자당 에너지양이 가장 많은 물질은?',o:['과당 2인산','포도당','피루브산','세 물질 모두 같다'],e:'포도당은 ATP 2분자를 받아 과당 2인산으로 활성화되어 에너지가 높아지고, 이후 피루브산으로 분해되며 에너지가 낮아진다.',p:118},
+ {k:'ox',lv:2,q:'해당 과정에서 포도당의 분해로 방출된 에너지의 대부분은 NADH와 ATP에 저장된다.',a:false,e:'방출된 에너지의 일부만 NADH와 ATP에 저장되고, 대부분은 피루브산에 남아 있다.',p:118},
+ {k:'ox',lv:2,q:'해당 과정에서 포도당은 피루브산으로 환원되고, NAD⁺는 NADH로 산화된다.',a:false,e:'반대이다. 포도당은 피루브산으로 「산화」되고, NAD⁺는 NADH로 「환원」된다.',p:118},
+ {k:'mc',lv:2,q:'해당 과정에서 NADH는 어떤 효소의 작용으로 생성되는가?',o:['탈수소효소','카복실기제거효소','ATP 합성효소','루비스코'],e:'탈수소효소의 작용으로 NAD⁺가 H⁺과 고에너지 전자를 받아 NADH가 된다.',p:118},
+ {k:'mc',lv:2,q:'해당 과정에서 ATP 4분자는 어떤 방식으로 생성되는가?',o:['기질수준인산화','산화적 인산화','광인산화','화학삼투'],e:'해당 과정의 ATP는 기질의 인산기가 ADP로 전달되는 기질수준인산화로 만들어진다.',p:118},
+ {k:'sa',lv:2,q:'피루브산 1분자의 탄소 수는? (숫자)',a:['3'],e:'포도당(C₆) 1분자가 피루브산(C₃) 2분자로 분해된다.',p:118},
+ {k:'sa',lv:2,q:'과당 2인산 1분자의 탄소 수는? (숫자)',a:['6'],e:'포도당(C₆) 1분자가 과당 2인산 1분자가 된 뒤 피루브산(C₃) 2분자로 나뉘므로 탄소는 6개이다.',p:118},
+ {k:'mc',lv:2,q:'해당 과정의 ATP 소모 단계에서 소모되는 ATP는 몇 분자인가?',o:['2분자','4분자','1분자','0분자'],e:'포도당 1분자가 과당 2인산 1분자로 될 때 ATP 2분자가 소모된다.',p:118},
+ {k:'mc',lv:2,q:'NAD⁺가 탈수소효소의 작용으로 <b>환원</b>되는 반응식으로 옳은 것은?',o:['NAD⁺ + 2H⁺ + 2e⁻ → NADH + H⁺','NAD⁺ + 2H⁺ + 2e⁻ → NADH₂','NADH + H⁺ → NAD⁺ + 2H⁺ + 2e⁻','NAD⁺ + H⁺ → NADH'],e:'NAD⁺는 수소 원자 2개(2H⁺ + 2e⁻)를 받아 NADH가 되고 H⁺ 1개는 방출된다. 세 번째 식은 산화이다.',p:118},
+ {k:'mc',lv:2,q:'FAD가 2H⁺과 2e⁻를 받아 환원되면 무엇이 되는가?',o:['FADH₂','FADH','NADH','NADPH'],e:'FAD + 2H⁺ + 2e⁻ → FADH₂',p:118},
+ {k:'mc',lv:2,q:'탈수소효소의 조효소와, 그 조효소가 고에너지 전자를 전달하는 장소를 바르게 짝지은 것은?',o:['FAD – 마이토콘드리아 바탕질','NADP⁺ – 마이토콘드리아 바탕질','NAD⁺ – 엽록체 스트로마','FAD – 엽록체 스트로마'],e:'NAD⁺는 세포질과 마이토콘드리아 바탕질, FAD는 마이토콘드리아 바탕질, NADP⁺는 엽록체의 스트로마에서 전자를 전달한다.',p:118},
+ {k:'mc',lv:2,q:'생명체에서 일어나는 인산화반응에 해당하지 <u>않는</u> 것은?',o:['탈탄산 반응','기질수준인산화','산화적 인산화','광인산화'],e:'탈탄산 반응은 CO₂를 떼어 내는 반응이다. 인산화반응에는 기질수준인산화, 산화적 인산화, 광인산화가 있다.',p:118},
+ {k:'ox',lv:2,q:'어떤 물질에 인산기가 결합하는 반응을 인산화반응이라 하며, ADP에 인산기가 결합해 ATP가 되는 반응도 이에 속한다.',a:true,e:'교재의 인산화반응 정의 그대로이다.',p:118},
+ {k:'ox',lv:2,q:'유기물, ADP, 무기인산(Pi), 마이토콘드리아를 함께 넣으면 시간이 지나면서 산소가 소비되고 ATP가 합성된다.',a:true,e:'마이토콘드리아는 세포호흡으로 ATP를 합성하며, 이 과정에서 산소가 소비된다.',p:116},
+ {k:'mc',lv:2,q:'해당 과정에 대한 설명으로 옳지 <u>않은</u> 것은?',o:['산소가 직접 사용된다.','기질수준인산화가 일어난다.','이산화 탄소가 방출되지 않는다.','포도당 1분자당 NADH 2분자가 생성된다.'],e:'해당 과정은 산소를 직접 사용하지 않아 산소가 없어도 일어난다.',p:118},
+ {k:'ox',lv:2,q:'해당 과정의 ATP 소모 단계(포도당 → 과당 2인산)에서 탈수소효소가 작용하여 NADH가 생성된다.',a:false,e:'NADH 2분자는 ATP 생성 단계(과당 2인산 → 피루브산)에서 생성된다.',p:118},
+ {k:'ox',lv:2,q:'해당 과정의 ATP 소모 단계와 ATP 생성 단계는 모두 세포질에서 일어난다.',a:true,e:'해당 과정 전체가 세포질에서 일어난다.',p:118},
+ {k:'sa',lv:2,q:'해당 과정에서 생성된 피루브산이 마이토콘드리아 바탕질로 들어가 아세틸조효소 A로 산화되려면 무엇이 있어야 하는가?',a:['산소','O2'],e:'피루브산은 산소가 있을 때 마이토콘드리아 바탕질로 들어가 산화된다. 산소가 없으면 발효가 일어난다.',p:119}
+],
+tc:[
+ {k:'mc',q:'피루브산 1분자가 아세틸조효소 A로 산화될 때 생성되는 물질은?',o:['CO₂ 1분자, NADH 1분자','CO₂ 2분자, NADH 1분자','CO₂ 1분자, FADH₂ 1분자','ATP 1분자, NADH 1분자'],e:'카복실기제거효소의 작용으로 CO₂ 1분자가, 탈수소효소의 작용으로 NADH 1분자가 생성된다.',p:119},
+ {k:'mc',q:'TCA 회로에서 아세틸조효소 A(C₂)와 결합하여 시트르산(C₆)을 만드는 물질은?',o:['옥살아세트산(C₄)','피루브산(C₃)','5탄소 화합물(C₅)','RuBP(C₅)'],e:'아세틸조효소 A + 옥살아세트산 → 시트르산으로 시작해 여러 반응을 거쳐 다시 옥살아세트산이 된다.',p:119},
+ {k:'mc',q:'아세틸조효소 A 1분자가 TCA 회로를 거칠 때 생성되는 물질의 분자 수로 옳은 것은?',o:['CO₂ 2, NADH 3, FADH₂ 1, ATP 1','CO₂ 3, NADH 4, FADH₂ 1, ATP 1','CO₂ 2, NADH 2, FADH₂ 2, ATP 2','CO₂ 1, NADH 3, FADH₂ 1, ATP 2'],e:'TCA 회로(아세틸조효소 A 1분자당): CO₂ 2, NADH 3, FADH₂ 1, ATP 1. 피루브산의 산화까지 합치면 CO₂ 3, NADH 4, FADH₂ 1, ATP 1.',p:119},
+ {k:'mc',q:'피루브산 1분자가 「피루브산의 산화 및 TCA 회로」를 모두 거칠 때 생성되는 CO₂는 몇 분자인가?',o:['3분자','2분자','6분자','1분자'],e:'피루브산 1분자당 CO₂ 3, NADH 4, FADH₂ 1, ATP 1이 생성된다. (포도당 1분자 기준이면 피루브산이 2분자이므로 CO₂ 6분자)',p:119},
+ {k:'sa',q:'기질의 카복실기(―COOH)에 작용하여 CO₂를 떼어 내는 탈탄산 반응을 촉매하는 효소는?',a:['카복실기제거효소','탈탄산효소'],e:'피루브산의 산화와 TCA 회로에서 카복실기제거효소의 작용으로 CO₂가 방출된다.',p:119},
+ {k:'ox',q:'아세틸조효소 A는 포도당에서 유래한 탄소가 아세틸 부분에만 있으므로 2탄소 화합물(C₂)로 취급한다.',a:true,e:'조효소 A에도 탄소가 많지만, 포도당 유래 탄소는 아세틸 부분에 있어 C₂로 취급한다.',p:119},
+ {k:'ox',q:'피루브산이 아세틸조효소 A로 되는 과정에서 피루브산은 환원된다.',a:false,e:'피루브산은 아세틸조효소 A로 「산화」된다. 이때 NAD⁺가 NADH로 환원된다.',p:119},
+ {k:'mc',q:'마이토콘드리아 전자전달계의 <b>최종 전자수용체</b>는?',o:['산소(O₂)','NAD⁺','FAD','물(H₂O)'],e:'전자를 받은 산소는 H⁺과 결합하여 물을 생성한다. 산소는 전자에 대한 친화력이 가장 큰 물질이다.',p:120},
+ {k:'mc',q:'산화적 인산화에서 NADH 1분자, FADH₂ 1분자로부터 생성되는 ATP는 각각 약 몇 분자인가?',o:['NADH 2.5분자, FADH₂ 1.5분자','NADH 3분자, FADH₂ 2분자','NADH 1.5분자, FADH₂ 2.5분자','NADH 2분자, FADH₂ 1분자'],e:'NADH 1분자 → 약 2.5ATP, FADH₂ 1분자 → 약 1.5ATP.',p:120},
+ {k:'mc',q:'전자전달계에서 방출된 에너지를 이용해 H⁺이 <b>능동수송</b>되는 방향은?',o:['마이토콘드리아 바탕질 → 막사이공간','막사이공간 → 마이토콘드리아 바탕질','세포질 → 마이토콘드리아 바탕질','막사이공간 → 세포질'],e:'일부 전자운반체가 H⁺을 바탕질에서 막사이공간으로 능동수송하여 내막을 경계로 H⁺ 농도 기울기가 생긴다.',p:120},
+ {k:'mc',q:'전자 전달이 활발하게 일어날 때 pH가 더 <b>낮은</b> 곳은?',o:['막사이공간','마이토콘드리아 바탕질','두 곳의 pH는 같다','마이토콘드리아 밖의 세포질'],e:'H⁺이 막사이공간으로 운반되어 막사이공간의 H⁺ 농도가 더 높다(pH가 낮다). 교재 탐구에서는 막사이공간 pH 7, 바탕질 pH 9.',p:121},
+ {k:'ox',q:'전자전달계에서 전자가 이동하며 방출한 에너지로부터 ATP가 직접 합성된다.',a:false,e:'방출된 에너지는 H⁺ 농도 기울기를 만드는 데 쓰이고, H⁺이 ATP 합성효소를 통해 확산(화학삼투)할 때 ATP가 합성된다.',p:120},
+ {k:'sa',q:'H⁺의 농도 기울기에 따라 H⁺이 ATP 합성효소를 통해 농도가 높은 쪽에서 낮은 쪽으로 확산하는 과정은?',a:['화학삼투'],e:'화학삼투로 H⁺이 ATP 합성효소를 통과할 때 ATP가 합성된다.',p:120},
+ {k:'mc',q:'인지질을 통해 H⁺이 막사이공간에서 바탕질로 새어 나가게 하여 ATP 합성을 감소시키는 세포호흡 저해제는?',o:['짝풀림제','전자 전달 저해제','ATP 합성효소 저해제','탈수소효소 저해제'],e:'짝풀림제는 H⁺ 농도 기울기를 줄여 ATP 합성효소를 통한 H⁺ 이동을 감소시킨다.',p:121},
+ {k:'ox',q:'산소가 없으면 산화적 인산화뿐 아니라 피루브산의 산화와 TCA 회로도 저해된다.',a:true,e:'O₂가 없으면 전자 흐름이 멈춰 NADH, FADH₂가 NAD⁺, FAD로 산화되지 못하므로 피루브산의 산화와 TCA 회로도 저해된다.',p:120},
+ {k:'mc',q:'포도당 1분자가 세포호흡으로 최종 분해될 때 생성되는 ATP는 최대 몇 분자인가? (교재 기준)',o:['32분자','38분자','28분자','36분자'],e:'해당 과정 2 + TCA 회로 2(기질수준인산화) + 산화적 인산화 최대 28 = 최대 32ATP.',p:123},
+ {k:'mc',q:'포도당 1분자 분해 시 산화적 인산화로 최대 28ATP가 생성되는 계산으로 옳은 것은?',o:['10NADH × 2.5 + 2FADH₂ × 1.5','8NADH × 2.5 + 2FADH₂ × 2.5','10NADH × 2.5 + 2FADH₂ × 2.5','12NADH × 2 + 2FADH₂ × 2'],e:'해당 과정과 피루브산의 산화 및 TCA 회로에서 생긴 10NADH(25ATP)와 2FADH₂(3ATP) → 28ATP.',p:123},
+ {k:'mc',q:'세포호흡에서 포도당에 저장된 에너지 중 ATP에 저장되는 비율은 약 얼마인가?',o:['34 %','66 %','100 %','10 %'],e:'약 34 %가 ATP에 저장되고 나머지 66 %는 열로 방출되어 체온 유지 등에 쓰인다.',p:123},
+ {k:'mc',q:'호흡률(소비된 O₂ 부피에 대한 발생한 CO₂ 부피의 비)이 가장 작은 호흡기질은?',o:['지방','탄수화물','단백질','세 호흡기질 모두 같다'],e:'호흡률: 탄수화물 1.0, 단백질 약 0.8, 지방 약 0.7.',p:124},
+ {k:'ox',q:'포도당 1분자에서 생긴 10NADH와 2FADH₂가 산화되면 전자가 6분자의 O₂에 전달되어 12분자의 H₂O가 생성된다.',a:true,e:'총 24개의 전자가 6O₂에 전달되어 12H₂O가 생성된다.',p:121},
+ {k:'mc',lv:2,q:'포도당 1분자 기준(피루브산 2분자), 피루브산의 산화 및 TCA 회로에서 생성되는 물질로 옳은 것은?',o:['6CO₂, 2ATP, 8NADH, 2FADH₂','6CO₂, 2ATP, 10NADH, 2FADH₂','4CO₂, 2ATP, 6NADH, 2FADH₂','6CO₂, 4ATP, 8NADH, 4FADH₂'],e:'피루브산 1분자당 CO₂ 3, ATP 1, NADH 4, FADH₂ 1이므로 2배 하면 된다. (10NADH는 해당 과정 2NADH까지 합친 값)',p:123},
+ {k:'mc',lv:2,q:'포도당 1분자가 세포호흡으로 분해될 때 생성되는 NADH와 FADH₂의 총 분자 수는?',o:['NADH 10, FADH₂ 2','NADH 8, FADH₂ 2','NADH 10, FADH₂ 4','NADH 12, FADH₂ 2'],e:'해당 과정 NADH 2 + 피루브산의 산화·TCA 회로 NADH 8 = 10, FADH₂는 TCA 회로에서 2.',p:123},
+ {k:'sa',lv:2,q:'피루브산 1분자가 피루브산의 산화 및 TCA 회로를 거칠 때 생성되는 NADH는 몇 분자인가? (숫자)',a:['4'],e:'피루브산의 산화 1 + TCA 회로 3 = 4',p:119},
+ {k:'sa',lv:2,q:'포도당 1분자 기준, 피루브산의 산화 및 TCA 회로에서 방출되는 CO₂는 몇 분자인가? (숫자)',a:['6'],e:'피루브산 2분자 × CO₂ 3분자 = 6분자. 포도당의 탄소 6개가 모두 CO₂가 된다.',p:123},
+ {k:'mc',lv:2,q:'피루브산이 CO₂를 잃고 아세틸조효소 A가 될 때 결합하는 물질은?',o:['조효소 A','옥살아세트산','NADP⁺','FAD'],e:'피루브산은 CO₂를 방출하고 조효소 A와 결합하여 아세틸조효소 A가 된다.',p:119},
+ {k:'ox',lv:2,q:'피루브산이 아세틸조효소 A로 산화되는 과정에서는 탈탄산 반응과 탈수소 반응이 모두 일어난다.',a:true,e:'CO₂ 1분자(탈탄산)와 NADH 1분자(탈수소)가 생성된다.',p:119},
+ {k:'ox',lv:2,q:'피루브산이 아세틸조효소 A로 산화되는 과정에서 기질수준인산화로 ATP가 생성된다.',a:false,e:'이 과정에서는 CO₂ 1분자와 NADH 1분자만 생기고 ATP는 생성되지 않는다. ATP는 TCA 회로에서 생긴다.',p:119},
+ {k:'mc',lv:2,q:'TCA 회로 관련 물질 중 1분자당 탄소 수가 가장 많은 것은?',o:['시트르산','옥살아세트산','5탄소 화합물','아세틸조효소 A'],e:'시트르산 C₆ > 5탄소 화합물 C₅ > 옥살아세트산 C₄ > 아세틸조효소 A C₂',p:119},
+ {k:'mc',lv:2,q:'시트르산(C₆)이 5탄소 화합물로 전환될 때 생성되는 물질은?',o:['CO₂ 1분자, NADH 1분자','CO₂ 1분자, FADH₂ 1분자','NADH 1분자, ATP 1분자','생성되는 물질 없음'],e:'탄소가 1개 줄었으므로 CO₂ 1분자가 방출되고, 탈수소 반응으로 NADH 1분자가 생긴다.',p:119},
+ {k:'mc',lv:2,q:'TCA 회로에서 5탄소 화합물이 옥살아세트산이 될 때까지 생성되는 물질의 분자 수로 옳은 것은?',o:['CO₂ 1, NADH 2, FADH₂ 1, ATP 1','CO₂ 2, NADH 2, FADH₂ 1, ATP 1','CO₂ 1, NADH 3, FADH₂ 1, ATP 0','CO₂ 0, NADH 2, FADH₂ 1, ATP 1'],e:'교재 표: 5탄소 화합물 → 옥살아세트산에서 CO₂ 1, NADH 2, FADH₂ 1, ATP 1이 생성된다.',p:119},
+ {k:'ox',lv:2,q:'아세틸조효소 A와 옥살아세트산이 결합하여 시트르산이 되는 반응에서는 CO₂와 NADH가 생성되지 않는다.',a:true,e:'TCA 회로 전체(CO₂ 2, NADH 3) = 시트르산 → 5탄소(CO₂ 1, NADH 1) + 5탄소 → 옥살아세트산(CO₂ 1, NADH 2)이므로, 시트르산 생성 단계에서는 생기지 않는다.',p:119},
+ {k:'ox',lv:2,q:'TCA 회로에서 ATP는 산화적 인산화로 생성된다.',a:false,e:'TCA 회로의 ATP는 기질수준인산화로 생성된다.',p:119},
+ {k:'ox',lv:2,q:'피루브산에 저장된 에너지의 일부는 NADH, FADH₂에 전달되고, 일부는 ATP 합성에 쓰인다.',a:true,e:'피루브산은 CO₂로 산화되고, NAD⁺와 FAD는 NADH와 FADH₂로 환원된다.',p:119},
+ {k:'mc',lv:2,q:'아세틸조효소 A를 이루는 「조효소 A」의 역할은?',o:['탄소를 운반한다.','전자를 최종적으로 받는다.','H⁺을 능동수송한다.','빛에너지를 흡수한다.'],e:'아세틸조효소 A는 아세트산과 조효소 A가 결합한 것이며, 조효소 A는 탄소를 운반하는 조효소이다.',p:119},
+ {k:'sa',lv:2,q:'옥살아세트산 1분자의 탄소 수는? (숫자)',a:['4'],e:'옥살아세트산(C₄) + 아세틸조효소 A(C₂) → 시트르산(C₆)',p:119},
+ {k:'sa',lv:2,q:'시트르산 1분자의 탄소 수는? (숫자)',a:['6'],e:'옥살아세트산(C₄) + 아세틸조효소 A(C₂) → 시트르산(C₆)',p:119},
+ {k:'mc',q:'TCA 회로에서 NADH와 함께 생성되는 또 다른 환원된 전자운반체는?',o:['FADH₂','NADPH','ATP','아세틸조효소 A'],e:'TCA 회로에서 FAD가 FADH₂로 환원된다. NADPH는 광합성(명반응)에서 생긴다.',p:119},
+ {k:'ox',lv:2,q:'TCA 회로를 한 바퀴 돌면 옥살아세트산이 다시 만들어져 회로가 반복된다.',a:true,e:'시트르산 형성으로 시작해 여러 반응을 거쳐 다시 옥살아세트산이 된다.',p:119},
+ {k:'mc',lv:2,q:'산화적 인산화에서 NADH와 FADH₂는 전자전달계에 고에너지 전자를 넘겨준 뒤 각각 어떻게 되는가?',o:['NAD⁺와 FAD로 산화된다.','NAD⁺와 FAD로 환원된다.','NADPH와 FADH로 산화된다.','ATP와 ADP로 전환된다.'],e:'전자를 잃었으므로 산화된다. 재생된 NAD⁺와 FAD는 다시 해당 과정과 TCA 회로에 쓰인다.',p:120},
+ {k:'mc',lv:2,q:'전자전달계에서 전자운반체의 배열에 대한 설명으로 옳은 것은?',o:['전자에 대한 친화력이 낮은 것에서 높은 것 순서로 배열되어 있다.','전자에 대한 친화력이 높은 것에서 낮은 것 순서로 배열되어 있다.','친화력과 무관하게 무작위로 배열되어 있다.','모든 전자운반체의 전자 친화력이 같다.'],e:'그래서 전자가 차례로 전달되며, 친화력이 가장 큰 O₂가 최종 수용체가 된다.',p:120},
+ {k:'ox',lv:2,q:'고에너지 전자가 전자전달계를 따라 이동할수록 전자의 에너지 수준은 점점 높아진다.',a:false,e:'전자는 이동하면서 에너지를 조금씩 방출하므로 에너지 수준이 점차 낮아진다.',p:120},
+ {k:'mc',lv:2,q:'마이토콘드리아 내막의 전자전달계를 이루는 것은?',o:['전자전달효소 복합체와 이들 사이에서 전자를 운반하는 전자운반체','광계 Ⅰ과 광계 Ⅱ','ATP 합성효소와 루비스코','DNA와 라이보솜'],e:'전자전달계는 전자전달효소 복합체(Ⅰ~Ⅳ)와 전자운반체로 구성된다.',p:120},
+ {k:'ox',lv:2,q:'NADH 1분자와 FADH₂ 1분자가 전자전달계에 전달하는 전자의 개수는 같다.',a:true,e:'둘 다 전자 2개씩 전달한다(10NADH + 2FADH₂ → 전자 24개). ATP 생성량이 다를 뿐이다.',p:121},
+ {k:'ox',lv:2,q:'전자전달계에서 NADH 2분자가 산화될 때 H₂O 1분자가 생성된다.',a:false,e:'NADH + H⁺ + ½O₂ → NAD⁺ + H₂O 이므로 NADH 1분자당 H₂O 1분자, 2분자면 H₂O 2분자이다.',p:120},
+ {k:'mc',lv:2,q:'산화적 인산화에서 NADH 1분자가 산화되는 전체 반응으로 옳은 것은?',o:['NADH + H⁺ + ½O₂ → NAD⁺ + H₂O','NADH + O₂ → NAD⁺ + CO₂','NAD⁺ + H₂O → NADH + ½O₂','NADH + ½O₂ → NADPH + H₂O'],e:'FADH₂는 FADH₂ + ½O₂ → FAD + H₂O.',p:120},
+ {k:'mc',lv:2,q:'산소가 없으면 마이토콘드리아 전자전달계에서 어떤 일이 일어나는가?',o:['전자 흐름이 정지되어 ATP가 합성되지 못한다.','전자가 NADP⁺로 대신 전달된다.','H⁺이 더 빠르게 능동수송된다.','ATP 합성이 오히려 증가한다.'],e:'전자를 최종적으로 받을 산소가 없으면 전자 흐름이 멈춘다.',p:120},
+ {k:'sa',lv:2,q:'마이토콘드리아 내막과 엽록체 타이라코이드 막에 있으며, ADP와 무기인산으로 ATP를 합성하는 단백질 복합체는?',a:['ATP 합성효소','ATP합성효소'],e:'H⁺이 ATP 합성효소를 통과할 때 ATP가 합성된다.',p:120},
+ {k:'ox',lv:2,q:'화학삼투에서 H⁺은 ATP 합성효소를 통해 바탕질에서 막사이공간 쪽으로 확산한다.',a:false,e:'H⁺ 농도가 높은 막사이공간에서 낮은 바탕질 쪽으로 확산하며 ATP를 합성한다.',p:120},
+ {k:'ox',lv:2,q:'H⁺이 전자전달계를 통해 바탕질에서 막사이공간으로 이동하는 방식은 촉진확산이다.',a:false,e:'전자전달 과정의 에너지를 이용한 능동수송이다.',p:120},
+ {k:'ox',lv:2,q:'ATP 합성효소를 통한 H⁺의 이동(막사이공간 → 바탕질)은 에너지를 쓰는 능동수송이다.',a:false,e:'교재는 ATP 합성효소를 통한 H⁺의 이동을 촉진확산으로 설명한다.',p:121},
+ {k:'ox',lv:2,q:'전자 전달이 활발할 때 pH는 마이토콘드리아 바탕질에서가 막사이공간에서보다 높다.',a:true,e:'바탕질의 H⁺ 농도가 낮으므로 pH가 높다.',p:121},
+ {k:'mc',lv:2,q:'마이토콘드리아에서 일어나는 ATP 합성을 「산화적」 인산화라고 부르는 까닭은?',o:['H⁺ 농도 기울기가 산화환원반응(전자 전달)에 의해 형성되기 때문','산소가 ATP에 직접 결합하기 때문','기질의 인산기가 ADP로 전달되기 때문','빛에너지로 H⁺ 농도 기울기가 형성되기 때문'],e:'바탕질과 막사이공간 사이의 H⁺ 농도 기울기가 산화환원반응으로 만들어진다.',p:121},
+ {k:'mc',lv:2,q:'마이토콘드리아 ATP 합성 원리 탐구에서 ATP가 합성된 조건은?',o:['막사이공간 pH 7, 바탕질 pH 9','막사이공간 pH 9, 바탕질 pH 7','막사이공간과 바탕질 모두 pH 7','막사이공간과 바탕질 모두 pH 9'],e:'막사이공간의 H⁺ 농도가 더 높아야 H⁺이 바탕질로 확산하며 ATP가 합성된다.',p:121},
+ {k:'mc',lv:2,q:'ATP 합성의 원동력인 H⁺ 농도 기울기를 만드는 에너지는 어디에서 오는가?',o:['전자전달계에서 고에너지 전자가 이동할 때 방출되는 에너지','ATP가 분해될 때 방출되는 에너지','빛에너지','CO₂가 방출될 때의 에너지'],e:'마이토콘드리아에서는 전자 전달의 에너지가 H⁺ 농도 기울기를 만든다.',p:121},
+ {k:'mc',lv:2,q:'전자전달계를 통한 전자의 이동을 차단하는 저해제를 처리했을 때의 결과로 옳은 것은?',o:['H⁺ 능동수송이 일어나지 않아 농도 기울기가 형성되지 못하고 ATP 합성도 일어나지 않는다.','H⁺이 인지질로 새어 나가 ATP 합성이 조금 감소한다.','ATP 합성효소만 막혀 H⁺ 농도 기울기가 더 커진다.','ATP 합성이 증가한다.'],e:'두 번째 보기는 짝풀림제, 세 번째 보기는 ATP 합성효소 저해제에 가까운 설명이다.',p:121},
+ {k:'mc',lv:2,q:'ATP 합성효소 저해제의 작용으로 옳은 것은?',o:['ATP 합성효소를 통한 H⁺의 이동(촉진확산)을 차단한다.','전자전달계의 전자 이동을 차단한다.','인지질을 통해 H⁺을 새어 나가게 한다.','NADH를 NAD⁺로 산화시킨다.'],e:'H⁺이 ATP 합성효소를 통과하지 못해 ATP가 합성되지 않는다.',p:121},
+ {k:'ox',lv:2,q:'짝풀림제를 처리하면 H⁺ 농도 기울기가 감소하여 ATP 합성효소를 통한 H⁺ 이동과 ATP 합성이 감소한다.',a:true,e:'짝풀림제는 H⁺을 인지질을 통해 바탕질로 새어 나가게 한다.',p:121},
+ {k:'ox',lv:2,q:'전자 전달 저해제를 처리하면 처리 전보다 막사이공간의 H⁺ 농도가 낮아진다(pH가 높아진다).',a:true,e:'전자 이동이 멈추면 H⁺이 막사이공간으로 운반되지 않아 H⁺ 농도 기울기가 형성되지 못한다.',p:121},
+ {k:'mc',lv:2,q:'포도당 1분자의 세포호흡에서 기질수준인산화로 생성되는 ATP는 모두 몇 분자인가?',o:['4분자','2분자','28분자','32분자'],e:'해당 과정 2 + TCA 회로 2 = 4ATP (나머지 28ATP는 산화적 인산화)',p:123},
+ {k:'sa',lv:2,q:'포도당 1분자에서 생긴 10NADH가 산화적 인산화를 거치면 최대 몇 ATP가 생성되는가? (숫자)',a:['25'],e:'10 × 2.5 = 25ATP',p:123},
+ {k:'sa',lv:2,q:'포도당 1분자에서 생긴 2FADH₂가 산화적 인산화를 거치면 최대 몇 ATP가 생성되는가? (숫자)',a:['3'],e:'2 × 1.5 = 3ATP',p:123},
+ {k:'mc',lv:2,q:'세포호흡 에너지효율(약 34 %) 계산에 쓰이는 값으로 옳은 것은?',o:['포도당 1몰 686 kcal, ATP 1몰당 약 7.3 kcal','포도당 1몰 7.3 kcal, ATP 1몰당 686 kcal','포도당 1몰 686 kcal, ATP 1몰당 약 34 kcal','포도당 1몰 32 kcal, ATP 1몰당 약 7.3 kcal'],e:'(32 × 7.3 kcal) ÷ 686 kcal × 100 ≈ 34 %',p:123},
+ {k:'ox',lv:2,q:'세포호흡에서 포도당 에너지의 약 66 %가 ATP에 저장되고, 나머지 약 34 %가 열로 방출된다.',a:false,e:'반대이다. 약 34 %가 ATP에 저장되고, 약 66 %는 열로 방출되어 체온 유지 등에 쓰인다.',p:123},
+ {k:'ox',lv:2,q:'포도당 1분자당 ATP 생성량은 모든 세포에서 정확히 32분자로 같다.',a:false,e:'세포 종류에 따라 ATP 생성률이 다르고, H⁺이 ATP 생성이 아닌 다른 생명활동에 쓰이기도 하므로 세포마다 차이가 있다(32는 최댓값).',p:123},
+ {k:'mc',lv:2,q:'단백질이 호흡기질로 쓰일 때, 아미노산에서 먼저 일어나는 일은?',o:['탈아미노작용으로 아미노기(―NH₂)가 제거된다.','글리세롤과 지방산으로 분해된다.','곧바로 포도당으로 전환된다.','탈탄산 반응으로 탄소가 모두 CO₂로 제거된다.'],e:'아미노기가 제거된 뒤 피루브산, 아세틸조효소 A, TCA 회로의 중간 산물 등으로 전환되어 산화된다.',p:123},
+ {k:'mc',lv:2,q:'아미노산에서 제거된 아미노기(―NH₂)는 어떻게 처리되는가?',o:['암모니아로 전환된 뒤 간에서 독성이 약한 요소로 합성되기도 한다.','곧바로 CO₂로 방출된다.','지방산으로 전환된다.','엽록체로 운반된다.'],e:'교재 날개: 아미노기 → 암모니아 → (간) 요소',p:124},
+ {k:'mc',lv:2,q:'지방이 호흡기질로 이용될 때 <b>지방산</b>은 무엇으로 전환된 뒤 TCA 회로를 거치는가?',o:['아세틸조효소 A','피루브산','과당 2인산','글리세롤'],e:'지방산은 아세틸조효소 A로 전환되어 TCA 회로를 거쳐 산화된다.',p:123},
+ {k:'mc',lv:2,q:'지방의 분해 산물 중 <b>해당 과정의 중간 산물</b>로 전환되어 산화되는 것은?',o:['글리세롤','지방산','아미노산','젖산'],e:'글리세롤은 해당 과정의 중간 산물로 전환된 뒤 해당 과정과 TCA 회로를 거친다.',p:123},
+ {k:'ox',lv:2,q:'지방산은 해당 과정을 거쳐 산화된다.',a:false,e:'지방산은 해당 과정을 거치지 않고 아세틸조효소 A로 전환되어 TCA 회로로 들어간다.',p:123},
+ {k:'mc',lv:2,q:'체내에서 호흡기질이 일반적으로 사용되는 순서로 옳은 것은?',o:['탄수화물(글라이코젠) → 지방 → 단백질','단백질 → 지방 → 탄수화물','지방 → 탄수화물 → 단백질','탄수화물 → 단백질 → 지방'],e:'간·근육의 글라이코젠이 거의 소비되면 지방이, 지방이 소비되면 단백질이 호흡기질로 쓰인다.',p:124},
+ {k:'mc',lv:2,q:'호흡기질의 종류에 따라 호흡률이 다른 까닭은?',o:['탄소, 수소, 산소 원자의 구성비가 서로 다르기 때문','분해되는 장소가 서로 다르기 때문','분자의 색깔이 서로 다르기 때문','관여하는 효소의 종류가 모두 같기 때문'],e:'원자 구성비가 달라 소비 O₂ 대비 발생 CO₂ 부피가 다르다.',p:124},
+ {k:'sa',lv:2,q:'탄수화물의 호흡률은? (숫자)',a:['1'],e:'탄수화물 1.0, 단백질 약 0.8, 지방 약 0.7',p:124},
+ {k:'mc',lv:2,q:'단백질의 호흡률은 약 얼마인가?',o:['0.8','1.0','0.7','1.2'],e:'탄수화물 1.0, 단백질 약 0.8, 지방 약 0.7',p:124},
+ {k:'ox',lv:2,q:'호흡률은 「소비된 O₂의 부피 ÷ 발생한 CO₂의 부피」이다.',a:false,e:'호흡률 = 발생한 CO₂의 부피 ÷ 소비된 O₂의 부피이다.',p:124},
+ {k:'mc',q:'세포호흡 단계와 ATP 생성 방식을 바르게 짝지은 것은?',o:['해당 과정 – 기질수준인산화, 전자전달계 – 산화적 인산화','해당 과정 – 산화적 인산화, TCA 회로 – 광인산화','TCA 회로 – 산화적 인산화, 전자전달계 – 기질수준인산화','모든 단계 – 산화적 인산화'],e:'해당 과정과 TCA 회로는 기질수준인산화, 전자전달계·화학삼투는 산화적 인산화.',p:123},
+ {k:'ox',lv:2,q:'세포호흡의 세 단계 중 포도당 1분자당 ATP가 가장 많이 생성되는 단계는 산화적 인산화이다.',a:true,e:'산화적 인산화 최대 28ATP, 해당 과정 2ATP, TCA 회로 2ATP.',p:123},
+ {k:'ox',lv:2,q:'탄수화물, 단백질, 지방은 모두 세포호흡의 호흡기질로 이용될 수 있다.',a:true,e:'탄수화물은 단당류, 단백질은 아미노산, 지방은 글리세롤·지방산으로 분해되어 세포호흡 경로로 들어간다.',p:123}
+],
+fe:[
+ {k:'mc',q:'발효가 일어나는 장소는?',o:['세포질','마이토콘드리아 바탕질','마이토콘드리아 내막','세포질과 마이토콘드리아'],e:'발효에서는 피루브산이 마이토콘드리아로 들어가지 않고 세포질에서 젖산이나 에탄올이 된다.',p:139},
+ {k:'mc',q:'젖산발효에서 NADH의 전자를 받는 최종 전자수용체는?',o:['피루브산','아세트알데하이드','산소','젖산'],e:'최종 전자수용체 — 산소호흡: 산소 / 젖산발효: 피루브산 / 알코올발효: 아세트알데하이드.',p:137},
+ {k:'mc',q:'알코올발효에서 NADH의 전자를 받는 최종 전자수용체는?',o:['아세트알데하이드','피루브산','에탄올','산소'],e:'피루브산이 CO₂를 내놓고 아세트알데하이드가 된 뒤, NADH에 의해 에탄올로 환원된다.',p:137},
+ {k:'mc',q:'포도당 1분자가 발효될 때 생성되는 ATP는?',o:['2분자','4분자','32분자','0분자'],e:'발효에서는 해당 과정에서만 ATP가 생성되므로 포도당 1분자당 2ATP이다.',p:139},
+ {k:'mc',q:'발효의 의의로 가장 적절한 것은?',o:['산소가 없을 때 NAD⁺를 재생성하여 해당 과정이 지속되게 한다.','산소가 없을 때 산화적 인산화로 ATP를 만든다.','포도당을 CO₂와 물로 완전히 분해한다.','FADH₂를 재생성하여 TCA 회로가 지속되게 한다.'],e:'해당 과정에서 생긴 NADH가 피루브산(또는 아세트알데하이드)을 환원하며 NAD⁺로 돌아가므로 해당 과정이 계속될 수 있다.',p:135},
+ {k:'ox',q:'젖산발효에서는 탈탄산 반응이 일어나 CO₂가 생성된다.',a:false,e:'젖산발효에서는 탈탄산 반응이 일어나지 않는다(CO₂ 생성 안 됨). CO₂가 생기는 것은 알코올발효이다.',p:139},
+ {k:'ox',q:'알코올발효에서는 탈탄산 반응이 일어나 CO₂가 생성된다.',a:true,e:'효모는 알코올발효로 포도당을 분해하여 CO₂와 에탄올을 만든다.',p:139},
+ {k:'ox',q:'발효에서도 산화적 인산화를 통해 ATP가 생성된다.',a:false,e:'발효에는 전자전달계가 관여하지 않으며, 해당 과정의 기질수준인산화로만 ATP가 생성된다.',p:139},
+ {k:'ox',q:'산소호흡, 젖산발효, 알코올발효에서는 모두 해당 과정과 탈수소 반응(NADH 생성)이 일어난다.',a:true,e:'세 과정 모두 해당 과정을 거치며 NADH가 생성된다.',p:139},
+ {k:'ox',q:'젖산발효와 알코올발효 과정에서도 FADH₂가 생성된다.',a:false,e:'FADH₂는 TCA 회로에서 생성되므로 발효에서는 생성되지 않는다.',p:139},
+ {k:'sa',q:'효모가 산소가 없는 상태에서 포도당을 분해하여 이산화 탄소와 에탄올을 생성하는 과정은?',a:['알코올발효'],e:'효모는 산소가 있으면 산소호흡, 없으면 알코올발효를 한다.',p:137},
+ {k:'sa',q:'산소가 없는 상태에서 포도당을 분해하여 젖산을 생성하는 과정은?',a:['젖산발효'],e:'젖산균과 산소가 부족한 근육세포에서 젖산발효가 일어난다.',p:136},
+ {k:'mc',q:'다음 중 <b>젖산발효</b>와 가장 관련이 깊은 사례는?',o:['과격한 운동으로 근육세포에 산소가 부족할 때','빵 반죽이 부풀 때','효모로 술을 빚을 때','옥수수로 바이오에탄올을 만들 때'],e:'근육세포는 산소 공급이 부족하면 젖산발효로 ATP를 보충하고, 이때 젖산이 근육에 축적된다.',p:136},
+ {k:'mc',q:'다음 중 <b>알코올발효</b>를 이용한 사례는?',o:['녹말 작물의 당분으로 바이오에탄올을 생산한다.','젖산을 주방세제에 활용한다.','과격한 운동 중 근육세포가 ATP를 보충한다.','축산 폐수를 메테인발효로 처리한다.'],e:'옥수수·감자·보리 등의 당분은 알코올발효를 거쳐 바이오에탄올로 전환된다.',p:137},
+ {k:'mc',q:'과격한 운동 후 근육에 축적된 젖산의 처리 과정으로 옳은 것은?',o:['혈액을 통해 간으로 운반되어 피루브산으로 전환된 뒤, 산소호흡에 쓰이거나 포도당으로 합성된다.','근육에서 바로 CO₂와 에탄올로 분해된다.','폐를 통해 기체 상태로 배출된다.','근육세포의 마이토콘드리아에서 아세트알데하이드로 전환된다.'],e:'젖산 → (혈액) → 간 → 피루브산 → 산소호흡 또는 포도당 합성.',p:136},
+ {k:'mc',q:'효모에 대한 설명으로 옳은 것은?',o:['단세포 진핵생물이며, 산소가 있으면 산소호흡을, 없으면 알코올발효를 한다.','단세포 원핵생물이며, 젖산발효만 한다.','다세포 원핵생물이며, 산소가 있을 때만 살 수 있다.','광합성을 하는 단세포 진핵생물이다.'],e:'효모는 균계에 속하는 단세포 진핵생물이다.',p:137},
+ {k:'mc',q:'젖산균(유산균)의 분류로 옳은 것은?',o:['단세포 원핵생물(진정세균계)','단세포 진핵생물(균계)','다세포 진핵생물(식물계)','단세포 진핵생물(원생생물계)'],e:'젖산균은 진정세균계에 속하는 단세포 원핵생물이다.',p:136},
+ {k:'mc',q:'발효관 맹관부에 모인 기체가 CO₂임을 확인하는 방법은?',o:['용액 일부를 뽑아내고 KOH 용액을 넣으면 기체가 사라져 맹관부 수면이 올라간다.','솜마개를 빼고 냄새를 맡아 본다.','아이오딘 용액을 넣으면 청람색으로 변한다.','불씨를 넣으면 불꽃이 커진다.'],e:'CO₂가 KOH와 반응하여 제거되므로 기체가 사라진다. (냄새 맡기는 에탄올 확인 방법)',p:138},
+ {k:'mc',q:'효모액에 증류수(A), 5 % 포도당 용액(B), 5 % 녹말 용액(C)을 넣은 발효관 실험에서 CO₂가 가장 많이 모인 발효관은?',o:['B (포도당)','A (증류수)','C (녹말)','세 발효관 모두 같다'],e:'결과: A 0 mL, B 12 mL, C 0.2 mL → 호흡기질의 종류에 따라 알코올발효로 생기는 CO₂의 양이 다르다.',p:138},
+ {k:'ox',q:'산소호흡의 분해 산물(CO₂, H₂O)보다 발효의 분해 산물(젖산, 에탄올)에 더 많은 에너지가 남아 있다.',a:true,e:'발효는 포도당을 불완전하게 분해해 젖산·에탄올 같은 중간 산물을 남기므로 산물에 에너지가 많이 남고, ATP는 2분자만 생긴다.',p:139},
+ {k:'sa',q:'(심화) 아세트산균이 산소가 있는 상태에서 에탄올을 아세트산으로 전환하면서 에너지를 얻는 과정은?',a:['아세트산발효'],e:'아세트산균은 에탄올을 직접 산화하여 아세트산을 만드는 산소세균이다.',p:137},
+ {k:'ox',q:'포도당 농도가 높을수록 효모의 알코올발효 속도가 빠르다.',a:true,e:'교재 탐구에서 10 % 포도당 용액 조건의 발효 속도(CO₂ 농도 증가)가 가장 빨랐다.',p:138},
+ {k:'mc',lv:2,q:'산소호흡과 발효의 차이로 옳은 것은?',o:['산소호흡은 포도당을 CO₂와 물로 완전히 분해하고, 발효는 완전히 분해하지 못한다.','산소호흡은 세포질에서만, 발효는 마이토콘드리아에서만 일어난다.','산소호흡에서만 ATP가 생성되고 발효에서는 ATP가 생성되지 않는다.','발효에서만 해당 과정이 일어난다.'],e:'산소호흡은 세포질+마이토콘드리아, 발효는 세포질. 둘 다 ATP를 만들고 해당 과정을 거친다.',p:135},
+ {k:'ox',lv:2,q:'산소호흡과 발효는 모두 에너지를 방출하며, 두 과정 모두 효소가 관여한다.',a:true,e:'두 과정 모두 효소에 의한 유기물 분해로 ATP를 얻는다.',p:140},
+ {k:'ox',lv:2,q:'산소호흡은 세포질과 마이토콘드리아에서 일어나지만, 발효는 마이토콘드리아에서만 일어난다.',a:false,e:'발효는 세포질에서만 일어난다.',p:135},
+ {k:'mc',lv:2,q:'발효에서 생성되는 ATP의 양이 산소호흡보다 적은 까닭은?',o:['발효에서는 해당 과정을 통해서만 ATP가 생성되기 때문','발효에서는 산소를 더 많이 쓰기 때문','발효에서는 TCA 회로에서 ATP가 소모되기 때문','발효에서는 ATP 합성효소가 더 많이 작동하기 때문'],e:'산소호흡은 해당 과정·TCA 회로·산화적 인산화 모두에서 ATP를 만든다.',p:135},
+ {k:'mc',lv:2,q:'발효 과정을 두 단계로 나눌 때 바르게 짝지은 것은?',o:['해당 과정 + NADH로부터 NAD⁺가 재생성되는 과정','해당 과정 + TCA 회로','TCA 회로 + 산화적 인산화','명반응 + 탄소고정반응'],e:'교재: 발효의 과정은 해당 과정과 NAD⁺의 재생성 과정으로 구분된다.',p:136},
+ {k:'ox',lv:2,q:'발효에서 NADH는 피루브산을 젖산으로, 또는 아세트알데하이드를 에탄올로 환원시키고 자신은 NAD⁺로 산화된다.',a:true,e:'재생성된 NAD⁺는 다시 해당 과정에 공급된다.',p:136},
+ {k:'mc',lv:2,q:'젖산발효의 반응식으로 옳은 것은?',o:['C₆H₁₂O₆ → 2C₃H₆O₃ + 2ATP','C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + 2ATP','C₆H₁₂O₆ → 2C₃H₆O₃ + 2CO₂ + 2ATP','C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 32ATP'],e:'포도당 1분자 → 젖산(C₃H₆O₃) 2분자 + 2ATP. CO₂는 생기지 않는다.',p:147},
+ {k:'mc',lv:2,q:'알코올발효의 반응식으로 옳은 것은?',o:['C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + 2ATP','C₆H₁₂O₆ → 2C₃H₆O₃ + 2ATP','C₆H₁₂O₆ → C₂H₅OH + CO₂ + 2ATP','C₆H₁₂O₆ → 2C₂H₅OH + 2O₂ + 2ATP'],e:'포도당 1분자 → 에탄올 2분자 + CO₂ 2분자 + 2ATP.',p:147},
+ {k:'sa',lv:2,q:'포도당 1분자가 젖산발효될 때 생성되는 젖산은 몇 분자인가? (숫자)',a:['2'],e:'C₆H₁₂O₆ → 2C₃H₆O₃ + 2ATP',p:147},
+ {k:'sa',lv:2,q:'포도당 1분자가 알코올발효될 때 생성되는 CO₂는 몇 분자인가? (숫자)',a:['2'],e:'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + 2ATP (피루브산 1분자당 CO₂ 1분자)',p:147},
+ {k:'sa',lv:2,q:'젖산(C₃H₆O₃) 1분자의 탄소 수는? (숫자)',a:['3'],e:'피루브산(C₃)이 그대로 환원되어 젖산(C₃)이 된다.',p:147},
+ {k:'sa',lv:2,q:'에탄올(C₂H₅OH) 1분자의 탄소 수는? (숫자)',a:['2'],e:'피루브산(C₃)이 CO₂ 1분자를 잃어 아세트알데하이드(C₂)가 되고, 이것이 에탄올(C₂)이 된다.',p:147},
+ {k:'ox',lv:2,q:'피루브산과 젖산은 1분자당 탄소 수가 같다.',a:true,e:'둘 다 탄소 3개이다. 젖산발효에서는 탈탄산 반응이 없다.',p:147},
+ {k:'mc',lv:2,q:'알코올발효에서 피루브산이 CO₂를 방출하고 먼저 전환되는 중간 물질은?',o:['아세트알데하이드','젖산','아세틸조효소 A','시트르산'],e:'피루브산 → (CO₂ 방출) → 아세트알데하이드 → (NADH로 환원) → 에탄올',p:147},
+ {k:'ox',lv:2,q:'알코올발효에서는 피루브산이 아세트알데하이드로 될 때 CO₂가 방출되고, 아세트알데하이드가 에탄올로 될 때 NADH가 NAD⁺로 산화된다.',a:true,e:'교재 핵심 정리의 알코올발효 과정 그대로이다.',p:147},
+ {k:'ox',lv:2,q:'발효에서 피루브산이 젖산이나 에탄올로 전환되는 단계에서는 ATP가 생성되지 않는다.',a:true,e:'발효의 ATP 2분자는 모두 해당 과정에서 기질수준인산화로 생성된다.',p:139},
+ {k:'ox',lv:2,q:'알코올발효에서 아세트알데하이드는 산화되어 에탄올이 된다.',a:false,e:'아세트알데하이드는 NADH로부터 전자를 받아 에탄올로 「환원」된다.',p:136},
+ {k:'ox',lv:2,q:'젖산발효에서 피루브산은 NADH에 의해 환원되어 젖산이 된다.',a:true,e:'이때 NADH는 NAD⁺로 산화된다.',p:136},
+ {k:'mc',lv:2,q:'피루브산 1분자가 아세틸조효소 A로 전환될 때와 에탄올로 전환될 때 <b>공통으로</b> 생성되는 물질은?',o:['CO₂','NADH','NAD⁺','ATP'],e:'아세틸조효소 A: CO₂ 1 + NADH 1 / 에탄올: CO₂ 1 + NAD⁺ 1 / 젖산: NAD⁺ 1',p:142},
+ {k:'mc',lv:2,q:'피루브산 1분자가 젖산으로 전환될 때 생성되는 물질은?',o:['NAD⁺ 1분자','CO₂ 1분자와 NAD⁺ 1분자','CO₂ 1분자와 NADH 1분자','ATP 1분자'],e:'NADH가 피루브산을 환원하고 NAD⁺가 된다. CO₂는 생기지 않는다.',p:142},
+ {k:'ox',lv:2,q:'사람의 근육세포는 산소 공급이 충분할 때 젖산발효로, 부족할 때 산소호흡으로 운동에 필요한 ATP를 생성한다.',a:false,e:'반대이다. 산소가 충분하면 산소호흡, 부족하면 젖산발효로 ATP를 생성하며 이때 젖산이 근육에 축적된다.',p:136},
+ {k:'ox',lv:2,q:'고강도 운동 시 근육세포의 젖산발효는 산소호흡만으로는 부족한 ATP를 충당하는 역할을 한다.',a:true,e:'짧은 시간에 많은 에너지를 소비할 때 일어난다.',p:136},
+ {k:'ox',lv:2,q:'격렬한 운동 후 근육에 쌓인 젖산은 간에서 포도당으로 합성될 수 있다.',a:true,e:'간에서 피루브산으로 전환된 뒤 산소호흡에 쓰이거나 포도당으로 합성된다.',p:136},
+ {k:'mc',lv:2,q:'생활 속 발효의 이용과 발효 종류를 바르게 짝지은 것은?',o:['축산 폐수 처리 – 메테인발효','바이오에탄올 생산 – 젖산발효','주방세제에 쓰는 젖산 – 알코올발효','요구르트 – 메테인발효'],e:'바이오에탄올은 알코올발효, 주방세제의 젖산은 젖산발효로 만든다.',p:137},
+ {k:'ox',lv:2,q:'메테인발효로 생성된 메테인가스는 에너지원으로 활용된다.',a:true,e:'축산 폐수, 식품 공장 폐수의 유기물을 메테인발효로 분해한다.',p:137},
+ {k:'ox',lv:2,q:'바이오에탄올은 휘발유와 혼합해 사용하는 신재생에너지이다.',a:true,e:'녹말 작물의 당분을 알코올발효시켜 만든다.',p:137},
+ {k:'mc',lv:2,q:'넓은 의미에서 발효와 부패를 구분하는 기준은?',o:['최종 산물이 사람에게 유용한지 해로운지','산소의 사용 여부','반응 속도','온도'],e:'미생물이 유기물을 분해한 산물이 유용하면 발효, 해로우면 부패라고 한다.',p:137},
+ {k:'ox',lv:2,q:'좁은 의미의 발효는 산소가 없는 상태에서 포도당을 분해하여 에너지를 얻는 과정이다.',a:true,e:'교재의 발효와 부패 설명.',p:137},
+ {k:'mc',lv:2,q:'아세트산균에 대한 설명으로 옳은 것은?',o:['에탄올을 직접 산화하여 아세트산을 만드는 산소세균이다.','산소가 없어야만 살 수 있는 세균이다.','포도당을 젖산으로 바꾸는 진핵생물이다.','광합성을 하는 세균이다.'],e:'아세트산발효는 산소가 있는 상태에서 일어난다.',p:137},
+ {k:'mc',lv:2,q:'효모의 발효 결과 에탄올이 생성되었음을 확인하는 방법은?',o:['솜마개를 빼고 냄새를 맡아 알코올 냄새를 확인한다.','KOH 용액을 넣는다.','아이오딘 용액을 떨어뜨린다.','석회수를 넣는다.'],e:'KOH 용액은 CO₂ 확인에 쓴다.',p:138},
+ {k:'mc',lv:2,q:'「호흡기질의 종류에 따라 생성되는 CO₂의 양」 발효관 실험에서 조작변인은?',o:['호흡기질의 종류','온도','효모액의 양','생성되는 CO₂의 양'],e:'온도·효모액의 양·호흡기질의 양·솜마개는 통제변인, CO₂의 양은 종속변인.',p:138},
+ {k:'mc',lv:2,q:'「호흡기질의 종류에 따라 생성되는 CO₂의 양」 발효관 실험에서 종속변인은?',o:['생성되는 CO₂의 양','호흡기질의 종류','효모액의 양','솜마개'],e:'측정하는 결과(맹관부에 모인 기체의 부피)가 종속변인이다.',p:138},
+ {k:'ox',lv:2,q:'발효관 실험에서 온도, 효모액의 양, 호흡기질의 양은 통제변인이다.',a:true,e:'조작변인(호흡기질 종류) 외의 조건은 같게 유지한다.',p:138},
+ {k:'ox',lv:2,q:'발효관을 세울 때는 맹관부에 기체가 들어가지 않게 한 뒤 솜으로 입구를 막는다.',a:true,e:'처음부터 기체가 있으면 발효로 생긴 기체의 부피를 정확히 측정할 수 없다.',p:138},
+ {k:'ox',lv:2,q:'발효관에 KOH 용액을 넣어 맹관부의 기체가 사라지면 맹관부 수면의 높이가 낮아진다.',a:false,e:'기체(CO₂)가 제거되면서 용액이 맹관부로 상승하여 수면이 높아진다.',p:138},
+ {k:'mc',lv:2,q:'「포도당 농도에 따른 발효 속도」 실험에서 조작변인은?',o:['포도당의 농도','효모액의 농도','온도','CO₂ 농도'],e:'효모액의 농도·온도는 통제변인, 발효 속도(CO₂ 농도)는 종속변인.',p:138},
+ {k:'mc',lv:2,q:'「포도당 농도에 따른 발효 속도」 실험에서 발효 속도는 어떻게 측정했는가?',o:['무선 CO₂ 농도 센서로 CO₂ 농도 변화를 측정했다.','O₂ 농도 변화를 측정했다.','에탄올 냄새의 세기를 비교했다.','효모의 수를 세었다.'],e:'측정값을 2초 간격으로 10분 동안 기록했다.',p:138},
+ {k:'ox',lv:2,q:'교재 발효관 실험에서 5 % 녹말 용액을 넣은 발효관에도 포도당 용액과 비슷한 양의 CO₂가 모였다.',a:false,e:'녹말 용액(C)은 0.2 mL로 거의 모이지 않았고, 포도당 용액(B)은 12 mL였다.',p:138},
+ {k:'mc',lv:2,q:'산소호흡, 젖산발효, 알코올발효 중 탈탄산 반응(CO₂ 생성)이 일어나는 것을 모두 고른 것은?',o:['산소호흡, 알코올발효','산소호흡, 젖산발효','젖산발효, 알코올발효','산소호흡만'],e:'젖산발효에서는 CO₂가 생성되지 않는다.',p:139},
+ {k:'mc',lv:2,q:'기질수준인산화가 일어나는 단계를 바르게 짝지은 것은?',o:['산소호흡 – 해당 과정·TCA 회로 / 발효 – 해당 과정','산소호흡 – 해당 과정 / 발효 – 해당 과정·TCA 회로','산소호흡 – TCA 회로 / 발효 – 일어나지 않음','모두 산화적 인산화만 일어남'],e:'교재 비교표: 기질수준인산화는 산소호흡(해당 과정, TCA 회로), 발효(해당 과정).',p:139},
+ {k:'ox',lv:2,q:'발효에서도 탈수소 반응이 일어나 NADH가 생성된다.',a:true,e:'해당 과정에서 NADH가 생성된다(FADH₂는 생성되지 않음).',p:139},
+ {k:'ox',lv:2,q:'젖산균은 균계에 속하는 단세포 진핵생물이다.',a:false,e:'젖산균(유산균)은 진정세균계의 단세포 원핵생물이다. 균계의 단세포 진핵생물은 효모이다.',p:136},
+ {k:'ox',lv:2,q:'산소가 없을 때 해당 과정만으로 ATP를 계속 만들려면 NAD⁺가 재생성되어야 한다.',a:true,e:'NAD⁺가 없으면 해당 과정의 탈수소 반응이 멈춘다. 발효가 NAD⁺를 재생성한다.',p:136},
+ {k:'mc',lv:2,q:'교재 핵심 정리에서 <b>젖산발효</b>의 이용 예로 제시한 것은?',o:['김치, 요구르트, 치즈','술, 빵','바이오에탄올','메테인가스'],e:'알코올발효의 이용 예는 술, 빵이다.',p:147},
+ {k:'mc',lv:2,q:'교재 핵심 정리에서 <b>알코올발효</b>의 이용 예로 제시한 것은?',o:['술, 빵','김치, 요구르트','치즈, 요구르트','폐수 처리'],e:'젖산발효의 이용 예는 김치, 요구르트, 치즈이다.',p:147},
+ {k:'ox',lv:2,q:'발효는 산소와 전자전달계를 사용하지 않아 포도당이 불완전하게 분해되는 과정이다.',a:true,e:'교재 비법 특강의 정의.',p:139}
+],
+ps1:[
+ {k:'mc',q:'엽록체에서 타이라코이드가 여러 개 쌓여 이루어진 구조는?',o:['그라나','스트로마','크리스타','바탕질'],e:'타이라코이드가 쌓여 그라나를 이루고, 타이라코이드를 제외한 나머지 공간이 스트로마이다.',p:156},
+ {k:'mc',q:'엽록체에서 광합성색소, 전자전달계, ATP 합성효소가 있는 곳은?',o:['타이라코이드 막','스트로마','외막','내막'],e:'타이라코이드 막에서 명반응이 일어난다.',p:156},
+ {k:'mc',q:'엽록체의 <b>스트로마</b>에 있는 것으로 옳은 것은?',o:['포도당 합성에 관여하는 효소, DNA, 라이보솜','광합성색소, ATP 합성효소','전자전달계, 광계','크리스타, 전자전달효소'],e:'스트로마에는 포도당 합성 효소, DNA, 라이보솜 등이 있어 탄소고정반응이 일어난다.',p:156},
+ {k:'ox',q:'엽록체의 내막은 마이토콘드리아처럼 안쪽으로 주름진 구조(크리스타)를 형성한다.',a:false,e:'엽록체의 내막은 매끈하고, 내막 안쪽에 납작한 주머니 모양의 타이라코이드가 층층이 쌓여 있다.',p:156},
+ {k:'ox',q:'마이토콘드리아와 엽록체에 발달한 복잡한 막 구조는 표면적을 넓혀 에너지 전환을 효율적으로 일어나게 한다.',a:true,e:'크리스타와 타이라코이드는 물질대사가 일어나는 표면적을 넓힌다.',p:156},
+ {k:'mc',q:'세포내공생설에서 <b>엽록체</b>의 기원으로 설명하는 것은?',o:['광합성을 하는 원핵세포','산소를 사용하던 종속영양 원핵세포','무산소호흡을 하는 초기 진핵세포','바이러스'],e:'산소를 쓰던 원핵세포는 마이토콘드리아가, 광합성을 하던 원핵세포는 엽록체가 되었다.',p:156},
+ {k:'mc',q:'엽록소 a와 b가 주로 흡수하는 빛의 색깔은?',o:['청자색과 적색','초록색과 노란색','청자색과 초록색','적색과 초록색'],e:'엽록소 a·b는 청자색광과 적색광을 주로 흡수하고, 초록색광은 거의 흡수하지 않는다.',p:157},
+ {k:'ox',q:'엽록소가 거의 흡수하지 않는 초록색 빛에서는 광합성이 전혀 일어나지 않는다.',a:false,e:'카로티노이드가 흡수한 빛도 광합성에 이용되므로 초록색광에서도 광합성이 일어난다.',p:157},
+ {k:'sa',q:'빛의 파장에 따른 식물의 <b>광합성 속도</b>를 그래프로 나타낸 것은?',a:['작용스펙트럼'],e:'작용스펙트럼에서 광합성 속도는 청자색과 적색의 빛에서 가장 빠르다.',p:157},
+ {k:'sa',q:'빛의 파장에 따른 광합성색소의 <b>빛 흡수율</b>을 그래프로 나타낸 것은?',a:['흡수스펙트럼'],e:'흡수스펙트럼은 색소별로, 작용스펙트럼은 식물(엽록체)의 광합성 속도로 나타낸다.',p:157},
+ {k:'mc',q:'카로티노이드에 대한 설명으로 옳지 <u>않은</u> 것은?',o:['광합성에서 가장 중심적인 역할을 하는 색소이다.','카로틴, 잔토필 등이 있다.','흡수한 빛에너지를 엽록소로 전달하는 보조색소이다.','과도한 빛에 의해 엽록소가 손상되는 것을 막아 준다.'],e:'광합성에서 가장 중심적인 역할을 하는 색소는 엽록소 a이다.',p:157},
+ {k:'ox',q:'광합성을 하는 모든 식물과 조류에는 엽록소 a가 있다.',a:true,e:'엽록소 a는 광합성에서 가장 중심적인 역할을 한다.',p:157},
+ {k:'mc',q:'식물의 잎이 초록색으로 보이는 까닭은?',o:['엽록소가 초록색광을 거의 흡수하지 않고 대부분 반사하거나 통과시키기 때문','엽록소가 초록색광을 가장 많이 흡수하기 때문','카로티노이드가 초록색을 띠기 때문','초록색광에서 광합성 속도가 가장 빠르기 때문'],e:'흡수하지 않고 반사·통과시키는 빛의 색이 눈에 보인다.',p:157},
+ {k:'mc',q:'가을에 은행잎이 노랗게 변하는 까닭은?',o:['온도에 민감한 엽록소가 파괴되어 카로티노이드의 색이 드러나기 때문','카로티노이드가 가을에 새로 대량 합성되기 때문','엽록소 b가 엽록소 a로 바뀌기 때문','타이라코이드가 스트로마로 바뀌기 때문'],e:'초록 잎에서는 엽록소 때문에 가려져 있던 카로티노이드의 색이 드러난다.',p:157},
+ {k:'mc',q:'엥겔만의 실험에서 해캄 주변의 산소세균이 많이 모인 곳은?',o:['청자색광과 적색광을 비춘 부위','초록색광을 비춘 부위','노란색광을 비춘 부위','빛을 비추지 않은 부위'],e:'산소세균은 산소가 많이 발생한 곳(= 광합성이 활발한 곳)에 모인다.',p:158},
+ {k:'mc',q:'TLC(얇은 막 크로마토그래피)에서 전개율(Rf)을 구하는 식은?',o:['원점~색소까지의 거리 ÷ 원점~용매 전선까지의 거리','원점~용매 전선까지의 거리 ÷ 원점~색소까지의 거리','색소~용매 전선까지의 거리 ÷ 원점~색소까지의 거리','원점~색소까지의 거리 × 원점~용매 전선까지의 거리'],e:'전개율은 1보다 작으며, 클수록 색소가 멀리 이동한 것이다.',p:158},
+ {k:'ox',q:'TLC 판에 대한 흡착력이 높은 색소일수록 전개율이 크다.',a:false,e:'분자량이 작을수록, 전개액에 대한 용해도가 높을수록, TLC 판에 대한 흡착력이 낮을수록 전개율이 크다.',p:158},
+ {k:'mc',q:'교재의 시금치 잎 TLC 탐구 결과에서 전개율이 가장 큰 색소는?',o:['카로틴','엽록소 a','엽록소 b','네오잔틴(잔토필)'],e:'카로틴 0.987 > 엽록소 a 0.5 > 엽록소 b 0.475 > … > 네오잔틴 0.225 (교재 탐구 결과)',p:158},
+ {k:'mc',q:'광합성의 전체 반응식으로 옳은 것은?',o:['6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O','6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O','C₆H₁₂O₆ + 6O₂ + 6H₂O → 6CO₂ + 12H₂O','6CO₂ + 12H₂O → C₆H₁₂O₆ + 12O₂'],e:'빛에너지를 이용해 CO₂와 물로 포도당을 합성하며 산소가 발생한다. 세 번째 식은 세포호흡이다.',p:159},
+ {k:'mc',q:'명반응과 탄소고정반응이 일어나는 장소를 바르게 짝지은 것은?',o:['명반응 – 타이라코이드 막, 탄소고정반응 – 스트로마','명반응 – 스트로마, 탄소고정반응 – 타이라코이드 막','명반응 – 외막, 탄소고정반응 – 내막','명반응과 탄소고정반응 모두 스트로마'],e:'명반응은 빛에너지를 화학 에너지로 바꾸는 단계(타이라코이드 막), 탄소고정반응은 CO₂를 환원해 포도당을 만드는 단계(스트로마)이다.',p:159},
+ {k:'ox',q:'탄소고정반응은 빛이 공급되지 않아도 지속적으로 일어날 수 있다.',a:false,e:'빛이 없으면 명반응 산물(ATP, NADPH)이 공급되지 않아 탄소고정반응도 곧 멈춘다. 광합성이 지속되려면 빛과 CO₂가 모두 필요하다.',p:159},
+ {k:'mc',q:'벤슨의 실험(빛과 CO₂의 공급 조건을 달리한 실험)으로 알게 된 사실은?',o:['빛이 필요한 단계가 먼저 일어나야 CO₂가 필요한 단계가 진행될 수 있다.','CO₂가 필요한 단계가 먼저 일어나야 빛이 필요한 단계가 진행될 수 있다.','광합성으로 발생하는 O₂는 물에서 유래한다.','CO₂가 고정되어 최초로 생성되는 물질은 3PG이다.'],e:'광합성은 명반응 → 탄소고정반응 순으로 일어난다.',p:159},
+ {k:'mc',q:'교재에서 제시한 광합성 속도의 측정 방법은?',o:['단위 시간당 방출되는 산소의 양','단위 시간당 흡수하는 물의 양','잎의 초록색이 진한 정도','단위 시간당 방출되는 이산화 탄소의 양'],e:'광합성 속도는 단위 시간당 방출되는 O₂의 양으로 측정한다.',p:157},
+ {k:'ox',q:'탄소고정반응이 일어나지 않으면 명반응에 ADP와 NADP⁺가 공급되지 않아 명반응도 지속되지 못한다.',a:true,e:'명반응과 탄소고정반응은 서로 물질을 주고받으므로 한쪽이 멈추면 다른 쪽도 멈춘다.',p:159},
+ {k:'sa',q:'광합성이 일어나는 세포소기관은?',a:['엽록체'],e:'엽록체는 주로 잎살세포에 많이 있다.',p:156},
+ {k:'mc',lv:2,q:'엽록체가 주로 많이 들어 있는 세포는?',o:['잎살세포(울타리조직·해면조직)','뿌리털세포','물관세포','체관세포'],e:'잎살세포는 잎의 울타리조직과 해면조직을 구성하는 세포이다.',p:156},
+ {k:'ox',lv:2,q:'마이토콘드리아와 엽록체의 외막은 모두 매끈하다.',a:true,e:'차이는 내막: 마이토콘드리아는 크리스타(주름), 엽록체는 매끈하고 안쪽에 타이라코이드가 있다.',p:156},
+ {k:'mc',lv:2,q:'마이토콘드리아와 엽록체에서 일어나는 에너지 전환을 바르게 짝지은 것은?',o:['마이토콘드리아: 유기물의 화학 에너지 → ATP의 화학 에너지 / 엽록체: 빛에너지 → 유기물의 화학 에너지','마이토콘드리아: 빛에너지 → 화학 에너지 / 엽록체: 화학 에너지 → 열','둘 다 빛에너지 → 화학 에너지','둘 다 화학 에너지 → 빛에너지'],e:'교재 날개의 「마이토콘드리아와 엽록체에서 일어나는 에너지전환」.',p:156},
+ {k:'ox',lv:2,q:'엽록체에는 자체 DNA가 없다.',a:false,e:'엽록체의 스트로마에는 DNA와 라이보솜이 있다.',p:156},
+ {k:'ox',lv:2,q:'마이토콘드리아 내막과 엽록체 <b>내막</b>에는 모두 ATP 합성효소가 있다.',a:false,e:'엽록체의 ATP 합성효소는 내막이 아니라 타이라코이드 막에 있다.',p:156},
+ {k:'ox',lv:2,q:'마이토콘드리아 바탕질과 엽록체 스트로마에는 모두 라이보솜이 있다.',a:true,e:'두 세포소기관 모두 자체 DNA와 라이보솜을 가진다.',p:156},
+ {k:'mc',lv:2,q:'세포내공생설에서 <b>마이토콘드리아</b>의 기원으로 설명하는 것은?',o:['산소를 사용하던 종속영양 원핵세포','광합성을 하는 원핵세포','무산소호흡을 하는 초기 진핵세포','바이러스'],e:'무산소호흡을 하던 초기 진핵세포가 산소를 쓰는 원핵세포를 잡아들였고, 이것이 마이토콘드리아가 되었다.',p:156},
+ {k:'mc',lv:2,q:'광합성색소가 흡수하는 가시광선의 파장 범위는 약 얼마인가?',o:['380 nm ~ 750 nm','100 nm ~ 380 nm','750 nm ~ 1000 nm','500 nm ~ 550 nm'],e:'광합성색소는 약 380~750 nm의 가시광선을 흡수하며, 파장에 따라 흡수율이 다르다.',p:157},
+ {k:'mc',lv:2,q:'카로티노이드가 띠는 색으로 옳은 것은?',o:['빨간색, 주황색, 노란색','초록색, 청록색','파란색, 보라색','검은색, 회색'],e:'카로티노이드(카로틴, 잔토필 등)는 빨강·주황·노랑을 띤다.',p:157},
+ {k:'mc',lv:2,q:'카로티노이드에 속하는 색소를 바르게 짝지은 것은?',o:['카로틴, 잔토필','엽록소 a, 엽록소 b','엽록소 c, 엽록소 d','루비스코, 페오피틴'],e:'카로틴과 잔토필(루테인, 바이올라잔틴, 네오잔틴 등)이 카로티노이드이다.',p:157},
+ {k:'ox',lv:2,q:'엽록소에는 a, b, c, d 등이 있으며, 식물의 엽록체에는 엽록소 a와 b가 공통으로 있다.',a:true,e:'엽록소 a는 일부 광합성세균을 제외한 모든 광합성 생물에 있다.',p:157},
+ {k:'ox',lv:2,q:'광합성에 필요한 빛에너지는 주로 카로티노이드에서 흡수된다.',a:false,e:'주로 엽록소에서 흡수된다. 카로티노이드는 보조색소이다.',p:157},
+ {k:'ox',lv:2,q:'광합성은 파장이 550 nm인 빛에서가 450 nm인 빛에서보다 더 활발하게 일어난다.',a:false,e:'450 nm(청자색 쪽)는 엽록소가 잘 흡수하고, 550 nm(초록색 쪽)는 거의 흡수하지 않으므로 450 nm에서 더 활발하다.',p:161},
+ {k:'ox',lv:2,q:'엽록소 a·b의 흡수스펙트럼과 엽록체의 작용스펙트럼은 모든 파장에서 완전히 일치한다.',a:false,e:'엽록소가 거의 흡수하지 않는 초록색광에서도 카로티노이드 덕분에 광합성이 일어나므로 완전히 일치하지 않는다.',p:157},
+ {k:'ox',lv:2,q:'엥겔만의 실험에서 산소세균이 특정 부위에 모인 것은 산소세균이 그 색의 빛을 잘 흡수하기 때문이다.',a:false,e:'산소세균은 광합성이 활발하여 산소가 많이 발생한 부위로 모여든 것이다.',p:158},
+ {k:'mc',lv:2,q:'엥겔만의 실험에 사용된 생물을 바르게 짝지은 것은?',o:['해캄(녹조류)과 산소세균','클로렐라와 효모','시금치와 젖산균','버드나무와 생쥐'],e:'프리즘으로 분산된 빛을 해캄에 비추고 산소세균의 분포를 관찰했다.',p:158},
+ {k:'mc',lv:2,q:'엥겔만은 해캄에 어떤 빛을 비추었는가?',o:['프리즘을 통과하여 분산된 빛','적색 단색광만','자외선','빛을 비추지 않았다'],e:'파장별로 나뉜 빛을 비추어 어느 색에서 산소가 많이 나오는지 보았다.',p:158},
+ {k:'mc',lv:2,q:'교재 TLC 탐구에서 시금치 잎 색소 추출액(전개액)의 조성은?',o:['석유에터 : 아세톤 = 7 : 3','에탄올 : 물 = 1 : 1','아세톤 : 물 = 3 : 7','증류수만'],e:'추출액과 전개액 모두 석유에터 : 아세톤 = 7 : 3.',p:158},
+ {k:'ox',lv:2,q:'TLC 판의 원점에 색소를 찍은 뒤, 원점이 전개액에 잠기도록 바이알에 세워 넣는다.',a:false,e:'원점이 전개액에 잠기지 않도록 주의해야 한다(색소가 전개액에 녹아 나가지 않도록).',p:158},
+ {k:'mc',lv:2,q:'TLC에서 전개율이 크게 나타나는 조건이 <u>아닌</u> 것은?',o:['TLC 판에 대한 흡착력이 높다.','분자량이 작다.','전개액에 대한 용해도가 높다.','TLC 판에 대한 흡착력이 낮다.'],e:'흡착력이 높으면 판에 붙어 덜 이동하므로 전개율이 작다.',p:158},
+ {k:'ox',lv:2,q:'TLC에서 원점에서 색소까지의 거리가 멀수록 전개율이 크다.',a:true,e:'전개율 = 원점~색소 ÷ 원점~용매 전선.',p:158},
+ {k:'mc',lv:2,q:'교재 TLC 탐구 결과에서 엽록소 a의 색깔은?',o:['청록색','황록색','주황색~노란색','회색'],e:'엽록소 a 청록색, 엽록소 b 황록색, 카로틴 주황색~노란색, 페오피틴 a 회색(회녹색).',p:158},
+ {k:'mc',lv:2,q:'교재 TLC 탐구 결과에서 엽록소 b의 색깔은?',o:['황록색','청록색','주황색~노란색','회색'],e:'엽록소 a 청록색, 엽록소 b 황록색.',p:158},
+ {k:'ox',lv:2,q:'교재 TLC 탐구 결과에서 엽록소 b는 엽록소 a보다 전개율이 크다.',a:false,e:'엽록소 a 0.5, 엽록소 b 0.475로 엽록소 a의 전개율이 더 크다.',p:158},
+ {k:'ox',lv:2,q:'광합성색소의 전개율 순서는 실험 조건에 따라 다르게 나타날 수 있다.',a:true,e:'교재는 학교에서 제시하는 자료를 기준으로 판단하라고 안내한다.',p:158},
+ {k:'ox',lv:2,q:'광합성에서는 이산화 탄소가 분해되어 산소가 발생한다.',a:false,e:'산소는 물이 분해되어 발생한다(힐·루벤의 실험).',p:159},
+ {k:'mc',q:'광합성의 두 단계 중 「CO₂를 환원하여 포도당을 합성하는 단계」는?',o:['탄소고정반응','명반응','해당 과정','산화적 인산화'],e:'명반응은 빛에너지를 ATP와 NADPH의 화학 에너지로 전환하는 단계이다.',p:159},
+ {k:'ox',lv:2,q:'탄소고정반응에서는 명반응에서 만든 ATP와 NADH가 이용된다.',a:false,e:'명반응 산물은 ATP와 NADPH이다. NADH는 세포호흡의 전자운반체이다.',p:159},
+ {k:'mc',lv:2,q:'벤슨의 실험에서 하루 동안 어두운 곳에 둔 식물에 빛 없이 CO₂만 공급하면?',o:['광합성이 일어나지 않는다.','광합성이 활발하게 계속 일어난다.','산소만 대량으로 발생한다.','포도당이 합성되고 산소도 발생한다.'],e:'명반응 산물이 없으므로 탄소고정반응이 일어나지 못한다.',p:159},
+ {k:'mc',lv:2,q:'벤슨의 실험에서 빛을 먼저 비춘 뒤, 빛을 끄고 CO₂를 공급하면?',o:['일시적으로 광합성(탄소고정)이 일어난다.','광합성이 전혀 일어나지 않는다.','광합성이 계속 지속된다.','명반응만 계속 일어난다.'],e:'앞서 빛을 비출 때 만들어진 ATP·NADPH가 남아 있어 잠시 탄소고정이 일어난다.',p:159},
+ {k:'ox',lv:2,q:'빛만 있고 CO₂가 없는 조건에서도 명반응은 일어날 수 있다.',a:true,e:'빛이 필요한 과정(명반응)과 CO₂가 필요한 과정(탄소고정)이 구분되어 있다.',p:159},
+ {k:'ox',lv:2,q:'벤슨의 실험에서 빛을 비추면서 CO₂를 함께 공급하면 광합성이 지속적으로 일어난다.',a:true,e:'빛과 CO₂가 모두 있어야 두 반응이 지속된다.',p:159},
+ {k:'mc',lv:2,q:'광합성에서 산화되는 물질과 환원되는 물질을 바르게 짝지은 것은?',o:['물이 산화되고, 이산화 탄소가 환원된다.','이산화 탄소가 산화되고, 물이 환원된다.','포도당이 산화되고, 산소가 환원된다.','산소가 산화되고, 포도당이 환원된다.'],e:'물이 분해되어 O₂가 발생하고(산화), CO₂는 포도당으로 환원된다. 세 번째 보기는 세포호흡이다.',p:159},
+ {k:'ox',lv:2,q:'엽록체에서는 빛에너지가 화학 에너지로 전환된다.',a:true,e:'빛에너지를 화학 에너지로 전환하여 유기물에 저장한다.',p:156},
+ {k:'mc',q:'교재 반응식 기준, 광합성의 결과 생성되는 물질은?',o:['포도당, 산소, 물','포도당, 이산화 탄소','산소, 이산화 탄소','ATP, 이산화 탄소'],e:'6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O',p:159},
+ {k:'ox',lv:2,q:'명반응이 일어나지 않으면 ATP와 NADPH가 공급되지 않아 탄소고정반응이 일어나지 않는다.',a:true,e:'즉, 광합성이 지속되려면 빛과 CO₂가 모두 필요하다.',p:159}
+],
+lr:[
+ {k:'mc',q:'물의 광분해 반응식 H₂O → 2H⁺ + 2e⁻ + (   ) 에서 빈칸에 들어갈 것은?',o:['½O₂','O₂','CO₂','H₂'],e:'물의 광분해로 H⁺, 전자, 산소가 생긴다. 산소는 부산물로 방출되고 전자는 NADP⁺로 전달된다.',p:166},
+ {k:'mc',q:'명반응에서 생성되어 탄소고정반응에 공급되는 물질은?',o:['ATP와 NADPH','ATP와 NADH','ADP와 NADP⁺','포도당과 O₂'],e:'ADP와 NADP⁺는 반대로 탄소고정반응에서 명반응으로 공급된다.',p:166},
+ {k:'mc',q:'힐의 실험(1939)에서 엽록체 추출액에 넣은 전자수용체는?',o:['옥살산 철(Ⅲ)','옥살산 철(Ⅱ)','NADPH','¹⁸O로 표지된 물'],e:'빛을 비추자 O₂가 발생하고, 옥살산 철(Ⅲ)이 물에서 나온 전자를 받아 옥살산 철(Ⅱ)로 환원되었다.',p:166},
+ {k:'ox',q:'힐의 실험에서 이산화 탄소가 없는 상태에서도 빛을 비추면 산소가 발생했다.',a:true,e:'따라서 광합성에서 발생하는 산소는 이산화 탄소에서 나온 것이 아니다.',p:166},
+ {k:'mc',q:'루벤의 실험에서 H₂¹⁸O를 공급한 클로렐라에서 ¹⁸O₂가 발생했다. 이 실험의 결론은?',o:['광합성으로 발생하는 O₂는 물에서 유래한다.','광합성으로 발생하는 O₂는 CO₂에서 유래한다.','CO₂가 고정되어 처음 만들어지는 물질은 3PG이다.','엽록체에서도 화학삼투가 일어난다.'],e:'C¹⁸O₂를 공급한 쪽에서는 일반 O₂가 발생했으므로, O₂는 물에서 나온다.',p:166},
+ {k:'ox',q:'루벤의 실험에서 C¹⁸O₂를 공급한 클로렐라에서는 ¹⁸O₂가 발생했다.',a:false,e:'C¹⁸O₂를 공급한 쪽에서는 일반 O₂가, H₂¹⁸O를 공급한 쪽에서 ¹⁸O₂가 발생했다.',p:166},
+ {k:'mc',q:'<b>광계 Ⅰ</b>의 반응 중심 색소는?',o:['P₇₀₀','P₆₈₀','엽록소 b','카로틴'],e:'광계 Ⅰ: P₇₀₀(700 nm 빛을 가장 잘 흡수하는 엽록소 a), 광계 Ⅱ: P₆₈₀.',p:167},
+ {k:'mc',q:'<b>광계 Ⅱ</b>의 반응 중심 색소는?',o:['P₆₈₀','P₇₀₀','P₅₀₀','잔토필'],e:'P₆₈₀은 680 nm 파장의 빛을 가장 잘 흡수하는 엽록소 a이다.',p:167},
+ {k:'ox',q:'광계의 반응 중심 색소는 한 쌍의 엽록소 b로 구성된다.',a:false,e:'반응 중심 색소는 한 쌍의 엽록소 a로 구성된다.',p:167},
+ {k:'mc',q:'광계에서 <b>안테나 색소</b>의 역할은?',o:['빛에너지를 흡수하여 반응 중심 색소에 모아 준다.','전자를 받아 NADPH를 만든다.','H⁺을 스트로마로 확산시킨다.','CO₂를 RuBP에 고정한다.'],e:'안테나 색소(엽록소 + 보조색소)가 모은 에너지로 반응 중심 색소가 고에너지 전자를 방출한다.',p:167},
+ {k:'ox',q:'광계는 광합성색소가 단백질과 결합하여 이룬 복합체로, 타이라코이드 막에 있다.',a:true,e:'광계 = 반응 중심(반응 중심 색소 + 1차 전자수용체) + 안테나 색소.',p:167},
+ {k:'mc',q:'비순환적 전자흐름에서 전자의 이동 순서로 옳은 것은?',o:['H₂O → P₆₈₀ → P₇₀₀ → NADP⁺','H₂O → P₇₀₀ → P₆₈₀ → NADP⁺','NADP⁺ → P₇₀₀ → P₆₈₀ → H₂O','P₇₀₀ → 전자전달계 → P₇₀₀'],e:'광계 Ⅱ(P₆₈₀) → 전자전달계 → 광계 Ⅰ(P₇₀₀) → NADP⁺. 마지막 보기는 순환적 전자흐름이다.',p:168},
+ {k:'mc',q:'비순환적 전자흐름에서 처음 전자를 제공하는 전자공여체와 최종 전자수용체를 바르게 짝지은 것은?',o:['물(H₂O) – NADP⁺','NADPH – O₂','NADH – O₂','P₇₀₀ – P₇₀₀'],e:'전자공여체는 물, 최종 전자수용체는 NADP⁺(→ NADPH 생성)이다.',p:167},
+ {k:'mc',q:'순환적 전자흐름의 결과 생성되는 것은?',o:['ATP만 생성된다.','ATP, NADPH, O₂가 모두 생성된다.','NADPH만 생성된다.','O₂와 NADPH만 생성된다.'],e:'순환적 전자흐름은 물의 광분해가 없어 O₂가 발생하지 않고, NADPH도 생기지 않으며 ATP만 생성된다.',p:168},
+ {k:'ox',q:'순환적 전자흐름에서는 물의 광분해가 일어나 산소가 발생한다.',a:false,e:'물의 광분해와 O₂ 발생은 비순환적 전자흐름에서만 일어난다.',p:168},
+ {k:'ox',q:'순환적 전자흐름에는 광계 Ⅰ만 관여한다.',a:true,e:'P₇₀₀에서 나온 전자가 전자전달계를 거쳐 다시 P₇₀₀으로 돌아온다.',p:168},
+ {k:'ox',q:'비순환적 전자흐름에는 광계 Ⅰ만 관여한다.',a:false,e:'비순환적 전자흐름에는 광계 Ⅰ과 광계 Ⅱ가 모두 관여한다.',p:167},
+ {k:'mc',q:'명반응에서 전자전달계를 거치며 방출된 에너지로 H⁺이 <b>능동수송</b>되는 방향은?',o:['스트로마 → 타이라코이드 내부','타이라코이드 내부 → 스트로마','스트로마 → 세포질','막사이공간 → 마이토콘드리아 바탕질'],e:'그 결과 타이라코이드 내부의 H⁺ 농도가 스트로마보다 높아진다.',p:168},
+ {k:'mc',q:'엽록체의 ATP 합성효소를 통해 H⁺이 <b>확산</b>하는 방향은?',o:['타이라코이드 내부 → 스트로마','스트로마 → 타이라코이드 내부','세포질 → 스트로마','스트로마 → 엽록체 외막 바깥'],e:'H⁺이 농도 기울기를 따라 타이라코이드 내부에서 스트로마로 확산할 때 ATP가 합성된다.',p:168},
+ {k:'mc',q:'명반응이 활발할 때 pH가 더 <b>낮은</b> 곳은?',o:['타이라코이드 내부','스트로마','두 곳의 pH는 같다','엽록체 외막 바깥'],e:'H⁺이 타이라코이드 내부로 운반되어 내부의 H⁺ 농도가 높다(pH가 낮다).',p:168},
+ {k:'sa',q:'빛에너지의 흡수로 형성된 H⁺의 농도 기울기를 이용하여 ATP를 합성하는 과정은?',a:['광인산화'],e:'비순환적·순환적 전자흐름에서 형성된 H⁺ 농도 기울기로 화학삼투가 일어나 ATP가 합성된다.',p:168},
+ {k:'mc',q:'야겐도르프의 실험(pH 4 용액에 두었던 엽록체를 ADP·무기인산이 든 pH 8 용액으로 옮기자 ATP 합성)의 결론은?',o:['ATP 합성에 빛이 직접 필요한 것이 아니라 H⁺ 농도 기울기로 ATP가 합성된다.','엽록체에서는 화학삼투가 일어나지 않는다.','광합성으로 발생한 O₂는 물에서 유래한다.','ATP 합성에는 반드시 빛이 직접 필요하다.'],e:'타이라코이드 막을 경계로 H⁺ 농도 기울기만 있으면 전자 전달 없이도 ATP가 합성될 수 있다.',p:173},
+ {k:'ox',q:'NADP⁺는 NAD⁺와 마찬가지로 탈수소효소의 조효소이며, 엽록체에서 고에너지 전자를 운반한다.',a:true,e:'NADP⁺는 H⁺과 전자를 받아 NADPH로 환원되고, NADPH는 캘빈회로에서 3PG를 환원하는 데 쓰인다.',p:166},
+ {k:'mc',lv:2,q:'물의 광분해로 생긴 전자는 전자전달계를 거쳐 최종적으로 어디로 전달되는가?',o:['NADP⁺ (NADPH 생성)','O₂ (H₂O 생성)','RuBP','NAD⁺'],e:'전자는 타이라코이드 막의 전자전달계를 거쳐 NADP⁺로 전달되어 NADPH를 만든다.',p:166},
+ {k:'ox',lv:2,q:'물의 광분해로 생긴 산소는 광합성의 부산물로 방출된다.',a:true,e:'명반응의 주산물은 ATP와 NADPH이고, O₂는 부산물이다.',p:166},
+ {k:'mc',lv:2,q:'옥살산 철(Ⅲ)과 옥살산 철(Ⅱ)에 들어 있는 철 이온을 바르게 짝지은 것은?',o:['옥살산 철(Ⅲ) – Fe³⁺, 옥살산 철(Ⅱ) – Fe²⁺','옥살산 철(Ⅲ) – Fe²⁺, 옥살산 철(Ⅱ) – Fe³⁺','둘 다 Fe³⁺','둘 다 Fe²⁺'],e:'Fe³⁺가 전자 1개를 받으면 Fe²⁺가 된다(환원).',p:166},
+ {k:'ox',lv:2,q:'힐의 실험에서 옥살산 철(Ⅲ)은 전자를 잃고 옥살산 철(Ⅱ)로 산화되었다.',a:false,e:'옥살산 철(Ⅲ)은 물의 분해로 방출된 전자를 「받아」 옥살산 철(Ⅱ)로 「환원」되었다.',p:166},
+ {k:'mc',lv:2,q:'힐의 실험에서 옥살산 철(Ⅲ)과 같은 역할(전자수용체)을 하는 엽록체 속 물질은?',o:['NADP⁺','NADPH','ATP','RuBP'],e:'이후 엽록체에서의 전자수용체가 NADP⁺라는 것이 밝혀졌다.',p:166},
+ {k:'ox',lv:2,q:'힐의 실험에서는 시험관 안의 공기를 빼내 이산화 탄소가 없는 상태에서 빛을 비추었다.',a:true,e:'CO₂가 없어도 O₂가 발생함을 보이기 위해서다.',p:166},
+ {k:'mc',lv:2,q:'루벤의 실험에서 사용한 생물과 동위원소를 바르게 짝지은 것은?',o:['클로렐라 – ¹⁸O','해캄 – ¹⁴C','시금치 – ¹⁸O','클로렐라 – ¹⁴C'],e:'클로렐라 배양액에 H₂¹⁸O 또는 C¹⁸O₂를 공급했다. ¹⁴C는 캘빈·벤슨의 실험에 쓰였다.',p:166},
+ {k:'mc',lv:2,q:'¹⁸O에 대한 설명으로 옳은 것은?',o:['산소의 안정 동위원소이다.','탄소의 방사성 동위원소이다.','산소의 방사성 동위원소이다.','수소의 동위원소이다.'],e:'¹⁴C는 방사성 동위원소, ¹⁸O는 안정 동위원소이다.',p:166},
+ {k:'ox',lv:2,q:'동위원소는 원자번호는 같으나 원자량이 다른 원소로, 물질의 이동을 추적하는 데 이용된다.',a:true,e:'교재의 동위원소 정의.',p:166},
+ {k:'ox',lv:2,q:'힐과 루벤의 실험으로 광합성에서 물의 분해로 방출된 전자에 의해 전자수용체가 환원된다는 사실이 입증되었다.',a:true,e:'교재 탐구 자료창의 결론.',p:166},
+ {k:'mc',lv:2,q:'광계의 「반응 중심」은 무엇으로 구성되는가?',o:['반응 중심 색소와 1차 전자수용체','안테나 색소와 ATP 합성효소','엽록소 b와 카로틴','NADP⁺와 전자전달계'],e:'반응 중심 + 이를 둘러싼 안테나 색소 = 광계.',p:167},
+ {k:'ox',lv:2,q:'빛에너지가 반응 중심 색소에 모이면 반응 중심 색소는 전자를 받아 환원된다.',a:false,e:'빛에너지가 모이면 반응 중심 색소는 고에너지 전자를 「방출」하고 「산화」된다.',p:167},
+ {k:'mc',lv:2,q:'반응 중심 색소에서 방출된 고에너지 전자가 가장 먼저 전달되는 곳은?',o:['1차 전자수용체','NADP⁺','O₂','ATP 합성효소'],e:'방출된 전자는 1차 전자수용체에 전달된 뒤 전자전달계로 이동한다.',p:167},
+ {k:'mc',lv:2,q:'광계 Ⅰ과 광계 Ⅱ를 구분하는 기준은?',o:['반응 중심 색소가 가장 잘 흡수하는 빛의 파장','광계의 크기','존재하는 세포소기관','안테나 색소의 개수'],e:'P₇₀₀(광계 Ⅰ)과 P₆₈₀(광계 Ⅱ).',p:167},
+ {k:'ox',lv:2,q:'반응 중심 색소가 가장 잘 흡수하는 빛의 파장은 광계 Ⅰ에서가 광계 Ⅱ에서보다 길다.',a:true,e:'광계 Ⅰ 700 nm > 광계 Ⅱ 680 nm',p:167},
+ {k:'ox',lv:2,q:'안테나 색소는 빛을 흡수하지 않고 전자만 전달한다.',a:false,e:'안테나 색소는 빛에너지를 흡수하여 반응 중심 색소에 모아 준다.',p:167},
+ {k:'mc',lv:2,q:'안테나 색소를 구성하는 것은?',o:['엽록소와 보조색소','엽록소 a 한 쌍만','1차 전자수용체','ATP 합성효소'],e:'한 쌍의 엽록소 a는 반응 중심 색소이다.',p:167},
+ {k:'ox',lv:2,q:'비순환적 전자흐름에서는 반응 중심 색소에서 방출된 전자가 원래의 엽록소로 돌아가지 않는다.',a:true,e:'전자는 최종적으로 NADP⁺로 간다.',p:167},
+ {k:'ox',lv:2,q:'비순환적 전자흐름에서는 P₇₀₀에서 방출된 전자가 다시 P₇₀₀으로 되돌아간다.',a:false,e:'되돌아가는 것은 순환적 전자흐름이다. 비순환적 전자흐름의 전자는 NADP⁺로 간다.',p:167},
+ {k:'mc',lv:2,q:'비순환적 전자흐름에서 광계 Ⅱ(P₆₈₀)가 잃은 전자는 무엇으로부터 보충되는가?',o:['물의 광분해로 방출된 전자','NADPH','P₇₀₀','ATP'],e:'광계 Ⅱ에서 빛을 흡수해 전자가 방출되고, 물이 분해되어 전자를 공급하며 O₂가 발생한다.',p:168},
+ {k:'mc',lv:2,q:'비순환적 전자흐름에서 광계 Ⅰ(P₇₀₀)이 방출한 전자를 보충하는 것은?',o:['광계 Ⅱ에서 방출되어 전자전달계를 거쳐 온 전자','물에서 직접 온 전자','NADPH의 전자','O₂의 전자'],e:'H₂O → P₆₈₀ → 전자전달계 → P₇₀₀ → NADP⁺',p:168},
+ {k:'ox',lv:2,q:'비순환적 전자흐름에서도 전자가 전자전달계를 거칠 때 방출된 에너지로 H⁺ 농도 기울기가 형성된다.',a:true,e:'이 에너지는 ATP 합성에 필요한 H⁺ 농도 기울기를 만드는 데 쓰인다.',p:167},
+ {k:'ox',lv:2,q:'순환적 전자흐름에서 방출된 에너지도 ATP 합성에 필요한 H⁺ 농도 기울기를 형성하는 데 이용된다.',a:true,e:'그래서 순환적 전자흐름에서도 ATP가 생성된다.',p:168},
+ {k:'ox',lv:2,q:'순환적 전자흐름의 최종 전자수용체는 O₂이다.',a:false,e:'순환적 전자흐름에서는 P₇₀₀에서 나온 전자가 전자전달계를 거쳐 다시 P₇₀₀으로 돌아온다. O₂는 마이토콘드리아의 최종 수용체이다.',p:168},
+ {k:'mc',lv:2,q:'비순환적 전자흐름보다 순환적 전자흐름이 주로 일어나면 엽록체에서 어떤 변화가 예상되는가?',o:['NADPH 생성량이 감소한다.','NADPH 생성량이 증가한다.','O₂ 발생량이 증가한다.','ATP가 전혀 생성되지 않는다.'],e:'순환적 전자흐름은 ATP만 만들고 NADPH와 O₂를 만들지 않는다.',p:168},
+ {k:'ox',lv:2,q:'명반응에서 ATP는 광계 Ⅰ의 반응 중심 색소에서 직접 만들어진다.',a:false,e:'ATP는 H⁺이 ATP 합성효소를 통해 스트로마로 확산할 때(화학삼투) 만들어진다.',p:168},
+ {k:'mc',lv:2,q:'명반응(비순환적 전자흐름과 광인산화) 과정을 순서대로 나열한 것으로 옳은 것은?',o:['광계 Ⅱ의 빛 흡수·물 분해 → 전자전달계에서 H⁺ 운반 → 광계 Ⅰ의 빛 흡수 → NADPH 생성','광계 Ⅰ의 빛 흡수 → 물 분해 → 광계 Ⅱ의 빛 흡수 → NADPH 생성','NADPH 생성 → 물 분해 → 광계 Ⅱ → 광계 Ⅰ','전자전달계 → 물 분해 → NADP⁺ → 광계 Ⅱ'],e:'교재 그림 ①~⑤: 광계 Ⅱ(물 분해, O₂) → 전자전달계(H⁺ 운반) → 광계 Ⅰ → NADPH, 그리고 ATP 합성효소로 ATP.',p:168},
+ {k:'mc',lv:2,q:'NADP⁺가 NADPH로 환원되는 반응식으로 옳은 것은?',o:['NADP⁺ + 2H⁺ + 2e⁻ → NADPH + H⁺','NADP⁺ + H₂O → NADPH + ½O₂','NADPH + H⁺ → NADP⁺ + 2H⁺ + 2e⁻','NADP⁺ + 2e⁻ → NADPH₂'],e:'NADP⁺는 수소 원자 2개(2H⁺ + 2e⁻)를 받아 NADPH로 환원되고 H⁺은 방출된다.',p:166},
+ {k:'ox',lv:2,q:'광인산화에서 H⁺이 ATP 합성효소를 통해 스트로마에서 타이라코이드 내부로 능동수송될 때 ATP가 생성된다.',a:false,e:'ATP는 H⁺이 ATP 합성효소를 통해 타이라코이드 내부 → 스트로마로 「확산」할 때 생성된다.',p:168},
+ {k:'ox',lv:2,q:'엽록체에서 ATP 합성이 일어나려면 타이라코이드 내부의 H⁺ 농도가 스트로마보다 높아야 한다.',a:true,e:'농도 기울기를 따라 H⁺이 스트로마로 확산해야 ATP가 생긴다.',p:168},
+ {k:'ox',lv:2,q:'엽록체에서는 산화적 인산화로 ATP가 합성된다.',a:false,e:'엽록체에서는 광인산화로 ATP가 합성된다.',p:168},
+ {k:'ox',lv:2,q:'명반응에서 합성된 ATP는 주로 탄소고정반응에 사용된다.',a:true,e:'세포호흡의 ATP는 다양한 생명활동에 쓰인다.',p:187},
+ {k:'ox',lv:2,q:'엽록체에 빛을 충분한 시간 동안 비추면 타이라코이드 내부의 pH가 스트로마의 pH보다 높아진다.',a:false,e:'H⁺이 타이라코이드 내부로 운반되어 쌓이므로 내부의 pH가 더 「낮아」진다.',p:168},
+ {k:'mc',lv:2,q:'야겐도르프 실험에서 엽록체를 옮긴 용액의 순서로 옳은 것은?',o:['pH 4 산성 용액 → ADP·무기인산이 든 pH 8 염기성 용액','pH 8 염기성 용액 → pH 4 산성 용액','pH 7 용액 → pH 7 용액','pH 4 산성 용액 → pH 4 산성 용액'],e:'스트로마와 타이라코이드 내부를 모두 산성으로 만든 뒤 바깥을 염기성으로 바꿔 H⁺ 농도 기울기를 만들었다.',p:173},
+ {k:'ox',lv:2,q:'야겐도르프 실험에 사용한 엽록체는 암실에 두어 빛을 받지 않은 상태였다.',a:true,e:'빛 없이도 H⁺ 농도 기울기만으로 ATP가 합성됨을 보였다.',p:173},
+ {k:'ox',lv:2,q:'타이라코이드 막을 경계로 H⁺ 농도 기울기가 형성되면 전자전달계를 통해 전자가 전달되지 않아도 ATP가 합성될 수 있다.',a:true,e:'교재 「주의해: 광합성에서의 ATP 합성 원리」.',p:173},
+ {k:'mc',lv:2,q:'광합성의 명반응에 대한 설명으로 옳지 <u>않은</u> 것은?',o:['빛에너지가 3PG의 화학 에너지로 전환된다.','엽록체의 타이라코이드 막에서 일어난다.','탄소고정반응에 이용되는 물질이 생성된다.','H⁺이 ATP 합성효소를 통해 이동하는 과정에서 ATP가 합성된다.'],e:'명반응에서 빛에너지는 ATP와 NADPH의 화학 에너지로 전환된다. 3PG는 캘빈회로의 물질이다.',p:166},
+ {k:'sa',lv:2,q:'NADP⁺가 전자를 받아 생성되며, 캘빈회로에서 3PG를 환원하는 데 쓰이는 물질은?',a:['NADPH'],e:'3PG 환원 단계에서 ATP와 NADPH가 사용된다.',p:171},
+ {k:'mc',lv:2,q:'광계 Ⅰ의 반응 중심 색소를 P₇₀₀이라 부르는 까닭은?',o:['파장 700 nm인 빛을 가장 잘 흡수하는 엽록소 a이기 때문','700개의 색소 분자로 이루어져 있기 때문','700 nm보다 짧은 빛만 흡수하기 때문','700번째로 발견된 색소이기 때문'],e:'P₆₈₀도 같은 방식으로 680 nm 빛을 가장 잘 흡수한다.',p:167}
+],
+cv:[
+ {k:'mc',q:'탄소고정반응(캘빈회로)이 일어나는 장소는?',o:['스트로마','타이라코이드 막','타이라코이드 내부','마이토콘드리아 바탕질'],e:'캘빈회로의 각 단계는 스트로마에 있는 여러 효소의 작용으로 일어난다.',p:170},
+ {k:'mc',q:'캘빈회로의 세 단계를 순서대로 나열한 것은?',o:['탄소고정 → 3PG 환원 → RuBP 재생','3PG 환원 → 탄소고정 → RuBP 재생','RuBP 재생 → 3PG 환원 → 탄소고정','탄소고정 → RuBP 재생 → 3PG 환원'],e:'CO₂ 고정으로 3PG 생성 → 3PG가 PGAL로 환원 → PGAL 일부가 RuBP로 재생.',p:170},
+ {k:'mc',q:'CO₂가 고정되어 <b>최초로</b> 생성되는 물질은?',o:['3PG','RuBP','PGAL','포도당'],e:'캘빈과 벤슨의 실험에서 ¹⁴CO₂에 3초간 노출했을 때 3PG만 ¹⁴C로 표지되었다.',p:170},
+ {k:'mc',q:'캘빈회로에서 CO₂와 결합하는 5탄소 화합물은?',o:['RuBP','3PG','PGAL','옥살아세트산'],e:'CO₂ + RuBP(C₅) → 6탄소 화합물 → 3PG(C₃) 2분자.',p:170},
+ {k:'sa',q:'캘빈회로에서 CO₂를 RuBP에 고정하는 반응에 작용하는 효소의 이름은?',a:['루비스코','rubisco'],e:'루비스코(Rubisco)는 RuBP carboxylase/oxygenase의 줄임말이다.',p:170},
+ {k:'mc',q:'포도당 1분자를 합성할 때 캘빈회로에서 사용되는 CO₂, ATP, NADPH의 분자 수는?',o:['CO₂ 6, ATP 18, NADPH 12','CO₂ 6, ATP 12, NADPH 18','CO₂ 3, ATP 9, NADPH 6','CO₂ 6, ATP 6, NADPH 6'],e:'포도당 1분자: CO₂ 6분자 고정, ATP 18분자, NADPH 12분자 사용.',p:171},
+ {k:'mc',q:'3PG가 PGAL로 환원되는 단계에서 사용되는 물질은?',o:['ATP와 NADPH','ATP만','NADPH만','NADH와 FADH₂'],e:'3PG는 ATP에서 인산기를 받은 뒤 NADPH에서 전자를 받아 PGAL로 환원된다.',p:171},
+ {k:'mc',q:'RuBP 재생 단계에서 사용되는 물질은?',o:['ATP','NADPH','ATP와 NADPH','CO₂와 O₂'],e:'PGAL 5분자가 RuBP 3분자로 전환될 때 ATP가 사용된다.',p:171},
+ {k:'mc',q:'CO₂ 3분자가 고정되어 만들어진 PGAL 6분자 중, 회로를 빠져나와 포도당 합성에 이용되는 것은 몇 분자인가?',o:['1분자','2분자','3분자','5분자'],e:'1분자는 포도당 합성에, 나머지 5분자는 RuBP 3분자로 재생된다.',p:171},
+ {k:'mc',q:'RuBP 1분자의 탄소 수와 인산기 수는?',o:['탄소 5, 인산기 2','탄소 3, 인산기 1','탄소 5, 인산기 1','탄소 6, 인산기 2'],e:'3PG(C 3, P 1), PGAL(C 3, P 1), RuBP(C 5, P 2).',p:171},
+ {k:'ox',q:'3PG와 PGAL은 1분자당 탄소 수가 3, 인산기 수가 1로 서로 같다.',a:true,e:'둘 다 3탄소 화합물이며 인산기 1개를 가진다.',p:171},
+ {k:'ox',q:'캘빈회로가 1회 회전할 때 CO₂ 1분자가 들어가므로, 포도당 1분자를 합성하려면 CO₂ 6분자가 필요하다.',a:true,e:'포도당(C₆)의 탄소 6개는 모두 CO₂에서 온다.',p:171},
+ {k:'ox',q:'광합성 중인 식물에서 빛을 차단하면 일시적으로 3PG의 농도는 증가하고 RuBP의 농도는 감소한다.',a:true,e:'빛이 없으면 ATP·NADPH가 공급되지 않아 3PG 환원과 RuBP 재생이 멈추지만, RuBP는 CO₂ 고정에 계속 쓰이므로 3PG는 쌓이고 RuBP는 줄어든다.',p:171},
+ {k:'ox',q:'엽록체에 CO₂ 공급을 차단하면 일시적으로 RuBP의 농도는 증가하고 3PG의 농도는 감소한다.',a:true,e:'CO₂가 없으면 RuBP가 고정에 쓰이지 못해 쌓이고, 3PG는 계속 PGAL로 환원되어 줄어든다.',p:178},
+ {k:'mc',q:'캘빈과 벤슨이 탄소고정 경로를 밝힐 때 CO₂를 표지하는 데 사용한 방사성 동위원소는?',o:['¹⁴C','¹⁸O','³²P','¹⁵N'],e:'클로렐라에 ¹⁴CO₂를 공급하고 시간별로 생성 물질을 종이 크로마토그래피로 분리했다.',p:170},
+ {k:'mc',lv:2,q:'3PG 환원 과정에서 3PG가 ATP로부터 인산기를 받아 먼저 되는 물질은?',o:['BPGA(1,3-2인산글리세르산)','PGAL','RuBP','과당 2인산'],e:'3PG → (ATP의 인산기) → BPGA → (NADPH의 전자, 인산기 1개 잃음) → PGAL',p:171},
+ {k:'ox',lv:2,q:'3PG는 ATP에서 인산기를 받아 BPGA가 된 뒤, NADPH에서 전자를 받고 인산기를 잃어 PGAL로 환원된다.',a:true,e:'교재 날개 「3PG 환원」 설명 그대로이다.',p:171},
+ {k:'mc',lv:2,q:'캘빈회로에서 ATP와 NADPH의 역할을 바르게 짝지은 것은?',o:['ATP – 직접적인 에너지 공급원 / NADPH – 이산화 탄소를 환원','ATP – 이산화 탄소를 환원 / NADPH – 직접적인 에너지 공급원','둘 다 이산화 탄소를 산화','둘 다 사용되지 않음'],e:'교재: ATP는 직접적인 에너지 공급원, NADPH는 CO₂를 환원하는 데 사용된다.',p:171},
+ {k:'mc',lv:2,q:'CO₂ 3분자가 고정될 때 생성되는 3PG는 몇 분자인가?',o:['6분자','3분자','12분자','1분자'],e:'CO₂ 3 + RuBP 3 → 6탄소 화합물 3 → 3PG 6',p:170},
+ {k:'mc',lv:2,q:'PGAL 5분자가 재생되어 만들어지는 RuBP는 몇 분자인가?',o:['3분자','5분자','6분자','1분자'],e:'탄소 수로 확인: PGAL 5 × 3 = 15 = RuBP 3 × 5',p:171},
+ {k:'sa',lv:2,q:'포도당 1분자를 합성할 때 캘빈회로에서 사용되는 ATP는 몇 분자인가? (숫자)',a:['18'],e:'CO₂ 6, ATP 18, NADPH 12',p:171},
+ {k:'sa',lv:2,q:'포도당 1분자를 합성할 때 캘빈회로에서 사용되는 NADPH는 몇 분자인가? (숫자)',a:['12'],e:'CO₂ 6, ATP 18, NADPH 12',p:171},
+ {k:'ox',lv:2,q:'캘빈회로에서 포도당 1분자가 합성될 때 소모되는 ATP와 NADPH의 분자 수 비는 1 : 1이다.',a:false,e:'ATP 18 : NADPH 12 = 3 : 2이다.',p:171},
+ {k:'ox',lv:2,q:'포도당 1분자를 합성하기 위해 캘빈회로에서 필요한 ATP는 9분자이다.',a:false,e:'포도당 1분자에는 18분자가 필요하다. 9분자는 CO₂ 3분자를 고정할 때의 양이다.',p:171},
+ {k:'mc',lv:2,q:'CO₂ 6분자가 고정될 때 생성되는 3PG와, 재생되는 RuBP의 분자 수를 바르게 짝지은 것은?',o:['3PG 12분자, RuBP 6분자','3PG 6분자, RuBP 3분자','3PG 12분자, RuBP 12분자','3PG 6분자, RuBP 6분자'],e:'CO₂ 3분자당 3PG 6분자·RuBP 3분자이므로 CO₂ 6분자면 2배이다.',p:171},
+ {k:'ox',lv:2,q:'1분자당 「PGAL의 탄소 수 ÷ RuBP의 탄소 수」는 1보다 작다.',a:true,e:'3 ÷ 5 = 0.6',p:171},
+ {k:'mc',lv:2,q:'캘빈회로 물질 중 1분자당 인산기 수가 가장 많은 것은?',o:['RuBP','3PG','PGAL','CO₂'],e:'RuBP(리불로스 2인산)는 인산기 2개, 3PG와 PGAL은 1개.',p:171},
+ {k:'ox',lv:2,q:'캘빈회로에서 PGAL이 RuBP로 전환되는 과정에서 NADPH가 사용된다.',a:false,e:'RuBP 재생에는 ATP만 사용된다. NADPH는 3PG 환원에 쓰인다.',p:171},
+ {k:'ox',lv:2,q:'탄소고정 단계(CO₂ + RuBP → 3PG)에서는 ATP와 NADPH가 사용되지 않는다.',a:true,e:'ATP·NADPH는 3PG 환원, ATP는 RuBP 재생에서 쓰인다.',p:171},
+ {k:'mc',lv:2,q:'CO₂와 RuBP가 결합하여 3PG로 나누어지기 전에 잠시 생기는 물질은?',o:['6탄소 화합물','4탄소 화합물','2탄소 화합물','5탄소 화합물'],e:'C₁ + C₅ = C₆ → 3PG(C₃) 2분자',p:170},
+ {k:'mc',lv:2,q:'캘빈과 벤슨의 실험에서 클로렐라를 ¹⁴CO₂에 30초간 노출했을 때의 결과는?',o:['¹⁴C가 검출되는 유기물의 종류가 3초 때보다 많아졌다.','3PG만 ¹⁴C로 표지되었다.','¹⁴C가 전혀 검출되지 않았다.','RuBP만 ¹⁴C로 표지되었다.'],e:'3PG가 만들어진 뒤 여러 중간 산물을 거쳐 탄수화물이 합성되기 때문이다.',p:170},
+ {k:'mc',lv:2,q:'캘빈과 벤슨이 클로렐라에서 생성된 물질을 분리할 때 사용한 방법은?',o:['종이 크로마토그래피','TLC(얇은 막 크로마토그래피)','원심 분리','현미경 관찰'],e:'일정 시간마다 클로렐라를 채취해 광합성을 정지시킨 뒤 종이 크로마토그래피로 분리했다.',p:170},
+ {k:'mc',lv:2,q:'캘빈과 벤슨의 실험(1956)에 사용한 생물은?',o:['클로렐라','해캄','시금치','효모'],e:'루벤의 실험에서도 클로렐라를 사용했다.',p:170},
+ {k:'sa',lv:2,q:'캘빈회로에서 만들어지는 탄소 화합물 중 회로를 빠져나와 포도당 합성에 이용되는 것은?',a:['PGAL'],e:'PGAL 6분자 중 1분자가 포도당 합성에 쓰인다.',p:171},
+ {k:'mc',lv:2,q:'RuBP의 이름은?',o:['리불로스 2인산','3-인산글리세르산','포스포글리세르알데하이드','1,3-2인산글리세르산'],e:'RuBP = Ribulose-1,5-bisphosphate(리불로스 2인산)',p:170},
+ {k:'mc',lv:2,q:'PGAL의 이름은?',o:['포스포글리세르알데하이드','3-인산글리세르산','리불로스 2인산','1,3-2인산글리세르산'],e:'PGAL = Phosphoglyceraldehyde',p:170},
+ {k:'mc',lv:2,q:'3PG의 이름은?',o:['3-인산글리세르산','포스포글리세르알데하이드','리불로스 2인산','과당 2인산'],e:'3PG = 3-phosphoglyceric acid',p:170},
+ {k:'ox',lv:2,q:'캘빈회로의 각 단계는 스트로마에 있는 여러 효소의 작용으로 일어난다.',a:true,e:'탄소고정에는 루비스코가 작용한다.',p:170},
+ {k:'ox',lv:2,q:'탄소고정반응은 전자전달계를 거쳐 ATP가 생성되는 과정이다.',a:false,e:'전자전달계를 거쳐 ATP가 생성되는 것은 명반응이다. 탄소고정반응은 ATP를 사용한다.',p:175},
+ {k:'ox',lv:2,q:'탄소고정반응은 이산화 탄소를 산화하여 포도당을 합성하는 과정이다.',a:false,e:'이산화 탄소를 「환원」하여 포도당을 합성한다.',p:175},
+ {k:'mc',lv:2,q:'빛을 차단했을 때와 CO₂를 차단했을 때의 일시적 변화를 바르게 짝지은 것은?',o:['빛 차단: 3PG 증가·RuBP 감소 / CO₂ 차단: RuBP 증가·3PG 감소','빛 차단: 3PG 감소·RuBP 증가 / CO₂ 차단: RuBP 감소·3PG 증가','둘 다 3PG 증가·RuBP 증가','둘 다 변화 없음'],e:'빛 차단은 3PG 환원·RuBP 재생을, CO₂ 차단은 RuBP 소비(탄소고정)를 멈추게 한다.',p:171},
+ {k:'mc',lv:2,q:'광합성 중인 녹조류에 어떤 조건을 주었더니 RuBP는 감소하고 3PG는 증가했다. 이 조건으로 가장 적절한 것은?',o:['빛 차단','CO₂ 농도 감소','빛 세기 증가','아무 조건도 바꾸지 않음'],e:'빛이 없으면 3PG가 PGAL로 환원되지 못해 쌓이고, RuBP는 재생되지 못한 채 계속 소비된다.',p:171},
+ {k:'ox',lv:2,q:'1분자당 「인산기 수 ÷ 탄소 수」는 RuBP가 3PG보다 크다.',a:true,e:'RuBP 2/5 = 0.4, 3PG 1/3 ≈ 0.33',p:171}
+],
+cp:[
+ {k:'mc',q:'광합성(엽록체)과 세포호흡(마이토콘드리아)의 전자전달계에서 <b>전자공여체</b>를 바르게 짝지은 것은?',o:['광합성 – H₂O, 세포호흡 – NADH·FADH₂','광합성 – NADPH, 세포호흡 – H₂O','광합성 – NADP⁺, 세포호흡 – O₂','광합성 – O₂, 세포호흡 – NAD⁺'],e:'광인산화는 물에서, 산화적 인산화는 NADH와 FADH₂에서 전자를 공급받는다.',p:172},
+ {k:'mc',q:'광합성과 세포호흡 전자전달계의 <b>최종 전자수용체</b>를 바르게 짝지은 것은?',o:['광합성 – NADP⁺, 세포호흡 – O₂','광합성 – O₂, 세포호흡 – NADP⁺','광합성 – H₂O, 세포호흡 – NAD⁺','광합성 – O₂, 세포호흡 – O₂'],e:'광합성: NADP⁺ → NADPH / 세포호흡: O₂ → H₂O.',p:172},
+ {k:'ox',q:'마이토콘드리아 내막에서도 엽록체처럼 전자가 순환적으로 흐르기도 한다.',a:false,e:'엽록체에서는 비순환·순환 전자흐름이 모두 있지만, 마이토콘드리아에서 전자는 O₂를 향해 비순환적으로만 흐른다.',p:172},
+ {k:'mc',q:'광합성과 세포호흡에서 ATP가 생성되는 인산화 방식을 바르게 짝지은 것은?',o:['광합성 – 광인산화 / 세포호흡 – 기질수준인산화, 산화적 인산화','광합성 – 산화적 인산화 / 세포호흡 – 광인산화','광합성 – 기질수준인산화 / 세포호흡 – 광인산화','광합성 – 광인산화 / 세포호흡 – 광인산화'],e:'세포호흡의 해당 과정·TCA 회로는 기질수준인산화, 전자전달계는 산화적 인산화로 ATP를 만든다.',p:172},
+ {k:'ox',q:'ATP는 엽록체에서는 스트로마 쪽에서, 마이토콘드리아에서는 바탕질 쪽에서 합성된다.',a:true,e:'H⁺이 ATP 합성효소를 통해 스트로마(엽록체)와 바탕질(마이토콘드리아)로 확산하며 ATP가 생긴다.',p:174},
+ {k:'ox',q:'엽록체와 마이토콘드리아는 모두 전자 전달로 방출된 에너지로 H⁺ 농도 기울기를 만들고, 화학삼투로 ATP를 합성한다.',a:true,e:'두 세포소기관의 전자전달계 막단백질과 ATP 합성효소는 매우 비슷하다.',p:172},
+ {k:'mc',q:'버드나무를 5년간 물만 주며 길렀더니 나무는 약 74 kg 늘었지만 흙은 0.06 kg만 줄었다. 이 실험을 한 과학자는?',o:['헬몬트','프리스틀리','작스','소쉬르'],e:'헬몬트(1648): 식물은 흙이 아니라 물만으로 자랄 수 있다고 결론지었다.',p:173},
+ {k:'mc',q:'밀폐된 유리종에 생쥐만 넣으면 곧 죽지만 식물과 함께 넣으면 죽지 않는다는 실험으로 「식물이 오염된 공기를 정화한다」고 결론 내린 과학자는?',o:['프리스틀리','잉엔하우스','헬몬트','아논'],e:'프리스틀리(1772)의 실험이다.',p:173},
+ {k:'mc',q:'식물과 생쥐를 넣은 유리종을 빛이 있는 곳에 두면 모두 살고, 빛이 없는 곳에 두면 모두 죽는다는 것을 밝힌 과학자는?',o:['잉엔하우스','프리스틀리','소쉬르','야겐도르프'],e:'잉엔하우스(1779): 식물은 빛이 있어야 동물의 호흡에 필요한 기체(산소)를 공급할 수 있다.',p:173},
+ {k:'mc',q:'잎의 일부를 가리고 빛을 비춘 뒤 아이오딘-아이오딘화 칼륨 용액을 떨어뜨려 빛을 받은 부분에서만 녹말을 검출한 과학자는?',o:['작스','소쉬르','헬몬트','루벤'],e:'작스(1864): 식물은 엽록체에서 광합성을 하여 녹말을 만든다.',p:173},
+ {k:'mc',q:'식물의 탄소 공급원이 공기 중의 CO₂이며, 광합성에 CO₂와 함께 물도 필요하다는 것을 밝힌 과학자는?',o:['소쉬르','작스','프리스틀리','힐'],e:'소쉬르(1804): 식물의 무게 증가량이 CO₂ 감소량보다 컸다 → 물도 흡수했기 때문.',p:173},
+ {k:'mc',q:'엽록체 추출액에 ADP와 무기인산을 넣고 빛을 비추었더니 무기인산이 줄고 ATP가 합성됨을 확인한 과학자는?',o:['아논','야겐도르프','힐','엥겔만'],e:'아논(1954): 엽록체가 빛을 받으면 ATP가 합성된다.',p:173},
+ {k:'mc',lv:2,q:'물질대사의 종류로 광합성과 세포호흡을 바르게 짝지은 것은?',o:['광합성 – 동화작용, 세포호흡 – 이화작용','광합성 – 이화작용, 세포호흡 – 동화작용','둘 다 동화작용','둘 다 이화작용'],e:'광합성은 작은 분자(CO₂, H₂O)로 포도당을 합성, 세포호흡은 포도당을 분해한다.',p:187},
+ {k:'mc',lv:2,q:'고에너지 전자와 결합하는 조효소를 바르게 짝지은 것은?',o:['광합성 – NADP⁺ / 세포호흡 – NAD⁺, FAD','광합성 – NAD⁺, FAD / 세포호흡 – NADP⁺','광합성 – FAD / 세포호흡 – NADP⁺','광합성 – NADP⁺ / 세포호흡 – NADP⁺'],e:'교재 핵심 정리의 광합성과 세포호흡 비교표.',p:187},
+ {k:'mc',lv:2,q:'생성된 ATP의 이용을 바르게 짝지은 것은?',o:['광합성의 ATP – 주로 탄소고정반응 / 세포호흡의 ATP – 다양한 생명활동','광합성의 ATP – 다양한 생명활동 / 세포호흡의 ATP – 탄소고정반응','둘 다 근육 수축에만 쓰임','둘 다 쓰이지 않고 저장됨'],e:'교재 핵심 정리의 비교표.',p:187},
+ {k:'mc',lv:2,q:'광합성과 세포호흡의 에너지 전환을 바르게 짝지은 것은?',o:['광합성: 빛에너지 → 화학 에너지 / 세포호흡: 포도당의 화학 에너지 → ATP의 화학 에너지','광합성: 화학 에너지 → 빛에너지 / 세포호흡: 열에너지 → 화학 에너지','둘 다 빛에너지 → 화학 에너지','둘 다 화학 에너지 → 빛에너지'],e:'교재 핵심 정리의 비교표.',p:187},
+ {k:'mc',lv:2,q:'전자 전달 과정에서 H⁺이 능동수송되어 H⁺ 농도가 높아지는 곳을 바르게 짝지은 것은?',o:['엽록체 – 타이라코이드 내부 / 마이토콘드리아 – 막사이공간','엽록체 – 스트로마 / 마이토콘드리아 – 바탕질','엽록체 – 타이라코이드 내부 / 마이토콘드리아 – 바탕질','엽록체 – 스트로마 / 마이토콘드리아 – 막사이공간'],e:'능동수송 방향: 스트로마 → 타이라코이드 내부, 바탕질 → 막사이공간.',p:174},
+ {k:'mc',lv:2,q:'ATP 합성효소를 통한 H⁺ 확산 방향을 바르게 짝지은 것은? (엽록체 / 마이토콘드리아)',o:['타이라코이드 내부 → 스트로마 / 막사이공간 → 바탕질','스트로마 → 타이라코이드 내부 / 바탕질 → 막사이공간','타이라코이드 내부 → 스트로마 / 바탕질 → 막사이공간','스트로마 → 타이라코이드 내부 / 막사이공간 → 바탕질'],e:'두 경우 모두 H⁺ 농도가 높은 쪽에서 낮은 쪽으로, ATP가 합성되는 쪽(스트로마, 바탕질)으로 확산한다.',p:174},
+ {k:'ox',lv:2,q:'엽록체와 마이토콘드리아의 전자전달계에서 전자는 연속적인 산화환원반응을 통해 전달되며, 에너지가 단계적으로 방출된다.',a:true,e:'광합성과 세포호흡 전자전달계의 공통점이다.',p:172},
+ {k:'ox',lv:2,q:'광합성의 전자전달계에서 전자공여체는 NADP⁺이다.',a:false,e:'광합성의 전자공여체는 물(H₂O)이고, NADP⁺는 최종 전자수용체이다.',p:172},
+ {k:'ox',lv:2,q:'동물의 간세포에서도 TCA 회로가 일어난다.',a:true,e:'TCA 회로는 세포호흡 과정이므로 동물 세포에서도 일어난다. 캘빈회로는 일어나지 않는다.',p:179},
+ {k:'ox',lv:2,q:'식물 세포에서는 광합성과 세포호흡이 모두 일어난다.',a:true,e:'식물 세포에는 엽록체와 마이토콘드리아가 모두 있다.',p:179},
+ {k:'ox',lv:2,q:'광합성의 산물(포도당, O₂)은 세포호흡에 이용되고, 세포호흡의 산물(CO₂, H₂O)은 광합성에 이용될 수 있다.',a:true,e:'두 반응식이 서로 반대 방향의 물질 출입을 가진다.',p:179},
+ {k:'ox',lv:2,q:'엽록체 타이라코이드 막과 마이토콘드리아 내막에서 전자전달계를 이루는 막단백질과 ATP 합성효소는 매우 비슷하다.',a:true,e:'교재 비법 특강.',p:174},
+ {k:'mc',lv:2,q:'헬몬트의 실험(1648)의 결론은?',o:['식물은 흙에서 양분을 얻어 자라는 것이 아니라 물만으로 자랄 수 있다.','식물은 흙에서 양분을 얻어 자란다.','식물은 빛이 있어야 산소를 낸다.','식물은 엽록체에서 녹말을 만든다.'],e:'나무는 74 kg 늘었지만 흙은 0.06 kg만 줄었다.',p:173},
+ {k:'ox',lv:2,q:'헬몬트는 실험을 통해 식물이 흙에서 양분을 얻어 자란다는 것을 알아냈다.',a:false,e:'헬몬트는 식물이 흙이 아니라 물만으로 자랄 수 있다고 결론지었다.',p:173},
+ {k:'mc',lv:2,q:'소쉬르의 실험에서 식물의 무게 증가량이 이산화 탄소 감소량보다 컸던 까닭은?',o:['식물이 이산화 탄소뿐 아니라 물도 흡수했기 때문','식물이 산소를 흡수했기 때문','흙의 양분을 흡수했기 때문','측정 오류 때문'],e:'즉, 광합성에는 이산화 탄소와 함께 물이 필요하다.',p:173},
+ {k:'mc',lv:2,q:'작스의 실험에서 녹말을 검출하는 데 사용한 용액은?',o:['아이오딘-아이오딘화 칼륨 용액','KOH 용액','석회수','옥살산 철(Ⅲ) 용액'],e:'빛을 받은 부분에서만 녹말이 검출되었다.',p:173},
+ {k:'ox',lv:2,q:'작스의 실험에서 빛을 받은 부분에 있는 엽록체의 녹말 알갱이가 컸다.',a:true,e:'엽록체에서 광합성으로 녹말이 만들어짐을 보여 준다.',p:173},
+ {k:'ox',lv:2,q:'잉엔하우스의 실험에서 빛의 유무는 조작변인이다.',a:true,e:'빛이 있는 곳과 없는 곳으로 조건을 달리했으므로 조작변인이다.',p:173},
+ {k:'mc',lv:2,q:'다음 과학자들을 실험 연도 순서대로 바르게 나열한 것은?',o:['헬몬트 → 프리스틀리 → 잉엔하우스 → 소쉬르 → 작스','프리스틀리 → 헬몬트 → 소쉬르 → 잉엔하우스 → 작스','작스 → 소쉬르 → 잉엔하우스 → 프리스틀리 → 헬몬트','헬몬트 → 잉엔하우스 → 프리스틀리 → 작스 → 소쉬르'],e:'1648 → 1772 → 1779 → 1804 → 1864',p:173},
+ {k:'mc',lv:2,q:'다음 중 가장 늦게(1966년) 수행된 실험은?',o:['야겐도르프 – H⁺ 농도 기울기에 의한 ATP 합성','아논 – 빛에 의한 엽록체의 ATP 합성','루벤 – ¹⁸O를 이용한 산소의 기원 추적','힐 – 옥살산 철(Ⅲ)을 이용한 산소 발생'],e:'힐 1939, 루벤 1941, 아논 1954, 야겐도르프 1966.',p:173},
+ {k:'mc',lv:2,q:'광합성 연구를 시간 순서대로 바르게 나열한 것은?',o:['힐(1939) → 루벤(1941) → 아논(1954) → 캘빈·벤슨(1956)','루벤 → 힐 → 캘빈·벤슨 → 아논','아논 → 힐 → 루벤 → 캘빈·벤슨','캘빈·벤슨 → 아논 → 루벤 → 힐'],e:'교재에 표시된 연도 기준.',p:173},
+ {k:'ox',lv:2,q:'프리스틀리의 실험에서 밀폐된 유리종에 생쥐와 식물을 함께 넣어 두면 생쥐가 곧 죽었다.',a:false,e:'생쥐만 넣으면 곧 죽었지만, 식물과 함께 넣으면 죽지 않았다 → 식물이 공기를 정화한다.',p:173},
+ {k:'mc',lv:2,q:'잉엔하우스의 결론 「식물은 빛이 있어야 동물의 호흡에 필요한 기체를 공급할 수 있다」에서 그 기체는?',o:['산소','이산화 탄소','질소','수증기'],e:'빛이 있을 때 광합성으로 산소가 발생한다.',p:173},
+ {k:'mc',lv:2,q:'아논의 실험(1954)의 결론은?',o:['엽록체가 빛을 받으면 ATP가 합성된다.','광합성으로 발생하는 산소는 물에서 유래한다.','CO₂가 고정되어 처음 생기는 물질은 3PG이다.','식물은 물만으로 자랄 수 있다.'],e:'엽록체 추출액 + ADP + 무기인산 + 빛 → 무기인산 감소, ATP 합성.',p:173},
+ {k:'ox',lv:2,q:'엥겔만, 아논, 작스 중 광합성에서 발생하는 산소가 물에서 유래함을 밝힌 사람은 작스이다.',a:false,e:'산소의 기원(물)은 루벤이 ¹⁸O로 밝혔다. 작스는 녹말 합성을 확인했다.',p:173}
+]
+};
+
+/* ===================== 데이터 준비 ===================== */
+function hashStr(s){let h=5381;for(const c of s)h=((h<<5)+h+c.codePointAt(0))|0;return (h>>>0).toString(36);}
+const BANK = [];
+Object.entries(RAW).forEach(([t,list])=>list.forEach(q=>BANK.push({...q,t,lv:q.lv||1,id:t+'-'+hashStr(q.q)})));
+const BYID = Object.fromEntries(BANK.map(q=>[q.id,q]));
+const LS_KEY = 'cellresp_photo_quiz_wrong_v2';
+
+const app = document.getElementById('app');
+const nLv2 = BANK.filter(q=>q.lv===2).length;
+document.getElementById('subtitle').textContent = `첨부 교재 「세포와 물질대사」 Ⅲ단원 (p.115~187) 기반 · 총 ${BANK.length}문항 (기본 ${BANK.length-nLv2} · 심화 ${nLv2})`;
+
+let state = {sel:new Set(Object.keys(TOPICS)), types:new Set(['mc','ox','sa']), levels:new Set([1,2]), count:20};
+let quiz = null;
+
+/* ===================== 유틸 ===================== */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function norm(s){return String(s).normalize('NFKC').toLowerCase().replace(/[\s·\-―\(\)\.\,\[\]「」"'_]/g,'');}
+const isNum = a => /^\d+(\.\d+)?$/.test(a);
+function checkSA(q,val){
+  if(q.a.every(isNum)){
+    const m=String(val).normalize('NFKC').match(/\d+(\.\d+)?/);
+    return !!m && q.a.some(a=>Number(a)===Number(m[0]));
+  }
+  return q.a.some(a=>norm(a)===norm(val));
+}
+function loadWrong(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'[]').filter(id=>BYID[id]);}catch(e){return [];}}
+function saveWrong(a){try{localStorage.setItem(LS_KEY,JSON.stringify([...new Set(a)]));}catch(e){}}
+function match(q){return state.types.has(q.k)&&state.levels.has(q.lv);}
+function filtered(){return BANK.filter(q=>state.sel.has(q.t)&&match(q));}
+function countBy(t){return BANK.filter(q=>q.t===t&&match(q)).length;}
+function answerText(q){
+  if(q.k==='mc') return q.o[0];
+  if(q.k==='ox') return q.a?'O':'X';
+  return q.a[0]+(q.a.length>1?` (또는 ${q.a.slice(1).join(', ')})`:'');
+}
+function hintOf(q){
+  if(q.a.every(isNum)) return `숫자 ${q.a[0].length}자리`;
+  const w=q.a[0].replace(/\s/g,'');
+  return w[0]+'○'.repeat(w.length-1)+` (${w.length}글자)`;
+}
+
+/* ===================== 시작 화면 ===================== */
+function renderSetup(){
+  quiz=null;
+  const wrong=loadWrong();
+  const avail=filtered().length;
+  const nQ=state.count?Math.min(state.count,avail):avail;
+  const nTopics=Object.keys(TOPICS).length;
+  app.innerHTML=`
+  <section class="card">
+    <h2 class="sec">1. 단원 선택</h2>
+    <div class="topics">${Object.entries(TOPICS).map(([k,t])=>`
+      <button class="topic ${state.sel.has(k)?'on':''}" data-topic="${k}" style="--c:${t.color}">
+        <span class="dot"></span><span class="tname">${t.name}</span>
+        <span class="tmeta">교재 ${t.range} · ${countBy(k)}문항</span>
+      </button>`).join('')}
+    </div>
+    <div class="row-end" style="margin-top:8px"><button class="link" id="allTopics">${state.sel.size===nTopics?'전체 해제':'전체 선택'}</button></div>
+    <h2 class="sec">2. 난이도</h2>
+    <div class="chips">${Object.entries(LEVEL_NAME).map(([k,n])=>`<button class="chip ${state.levels.has(+k)?'on':''}" data-level="${k}">${n} <span class="cnt">${BANK.filter(q=>q.lv===+k&&state.sel.has(q.t)&&state.types.has(q.k)).length}</span></button>`).join('')}</div>
+    <p class="help">심화(촘촘)는 단계별 분자 수, 탄소 수, 반응식, 실험 변인, 과학사 연도처럼 세부 내용을 묻는 문항이에요.</p>
+    <h2 class="sec">3. 문제 유형</h2>
+    <div class="chips">${Object.entries(TYPE_NAME).map(([k,n])=>`<button class="chip ${state.types.has(k)?'on':''}" data-type="${k}">${n}</button>`).join('')}</div>
+    <h2 class="sec">4. 문항 수</h2>
+    <div class="chips">${[10,20,30,50,0].map(n=>`<button class="chip ${state.count===n?'on':''}" data-count="${n}">${n?n+'문항':'전체'}</button>`).join('')}</div>
+    <div class="startbar">
+      <div class="avail">조건에 맞는 문항 <b>${avail}</b>개 중 <b>${nQ}</b>개를 무작위로 출제</div>
+      <button class="btn primary" id="start" ${avail?'':'disabled'}>퀴즈 시작 →</button>
+    </div>
+  </section>
+  ${wrong.length?`
+  <section class="card note">
+    <div class="nt">📒 오답노트에 <b>${wrong.length}문항</b>이 저장되어 있어요. 맞히면 자동으로 빠집니다.</div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="link" id="wrongClear">비우기</button>
+      <button class="btn" id="wrongStart">오답노트 풀기</button>
+    </div>
+  </section>`:''}
+  <section class="card">
+    <h2 class="sec">핵심 개념 미리 보기</h2>
+    ${Object.entries(SUMMARY).map(([k,list])=>`
+      <details style="--c:${TOPICS[k].color}"><summary>${TOPICS[k].name} <span class="tmeta">(${TOPICS[k].range})</span></summary>
+      <ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}
+    <div class="src">모든 문항과 요약은 첨부 교재 Ⅲ. 세포호흡과 광합성 단원의 개념 설명·날개 설명·탐구 자료·핵심 정리를 바탕으로 만들었고, 해설마다 교재 쪽수를 표시했습니다.</div>
+  </section>`;
+
+  app.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{const k=b.dataset.topic;state.sel.has(k)?state.sel.delete(k):state.sel.add(k);renderSetup();});
+  app.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{const k=b.dataset.type;if(state.types.has(k)&&state.types.size===1)return;state.types.has(k)?state.types.delete(k):state.types.add(k);renderSetup();});
+  app.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{const k=+b.dataset.level;if(state.levels.has(k)&&state.levels.size===1)return;state.levels.has(k)?state.levels.delete(k):state.levels.add(k);renderSetup();});
+  app.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{state.count=+b.dataset.count;renderSetup();});
+  document.getElementById('allTopics').onclick=()=>{state.sel=state.sel.size===nTopics?new Set():new Set(Object.keys(TOPICS));renderSetup();};
+  document.getElementById('start').onclick=()=>startQuiz(pickList(),'normal');
+  const ws=document.getElementById('wrongStart');
+  if(ws) ws.onclick=()=>startQuiz(shuffle(loadWrong().map(id=>BYID[id])),'wrongnote');
+  const wc=document.getElementById('wrongClear');
+  if(wc) wc.onclick=()=>{if(confirm('오답노트를 모두 지울까요?')){saveWrong([]);renderSetup();}};
+}
+function pickList(){let list=shuffle(filtered());if(state.count)list=list.slice(0,state.count);return list;}
+
+/* ===================== 퀴즈 진행 ===================== */
+function prepare(q){const c={...q};if(q.k==='mc')c.opts=shuffle(q.o.map((t,i)=>({t,ok:i===0})));return c;}
+function startQuiz(list,mode){
+  if(!list.length) return;
+  quiz={list:list.map(prepare),idx:0,score:0,streak:0,best:0,log:[],mode,answered:false};
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderQ(){
+  const q=quiz.list[quiz.idx], t=TOPICS[q.t], n=quiz.list.length;
+  quiz.answered=false;
+  let area='';
+  if(q.k==='mc'){
+    area=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="num">${i+1}</span><span>${o.t}</span></button>`).join('')}</div>
+      <div class="kbd">키보드 <kbd>1</kbd>~<kbd>4</kbd>로 선택 · <kbd>Enter</kbd> 다음 문제</div>`;
+  }else if(q.k==='ox'){
+    area=`<div class="ox"><button class="oxb o" data-v="1">O</button><button class="oxb x" data-v="0">X</button></div>
+      <div class="kbd">키보드 <kbd>O</kbd> / <kbd>X</kbd>로 선택 · <kbd>Enter</kbd> 다음 문제</div>`;
+  }else{
+    const num=q.a.every(isNum);
+    area=`<div class="sa"><input id="saIn" type="text" ${num?'inputmode="decimal"':''} autocomplete="off" placeholder="${num?'숫자로 입력 (예: 2)':'정답을 입력하세요'}"><button class="btn primary" id="saGo">제출</button></div>
+      <div class="hintrow"><button class="link" id="hintBtn">힌트 보기</button><span class="hintbox" id="hintBox"></span></div>`;
+  }
+  app.innerHTML=`
+  <section class="card quiz" style="--c:${t.color}">
+    <div class="qtop">
+      <span class="tag">${t.name}</span><span class="qtype">${TYPE_NAME[q.k]}</span>
+      ${q.lv===2?'<span class="qtype lvl">심화</span>':''}
+      ${quiz.mode==='wrongnote'?'<span class="qtype">오답노트</span>':''}
+      <span class="count">${quiz.idx+1} / ${n}</span>
+    </div>
+    <div class="bar"><i style="width:${quiz.idx/n*100}%"></i></div>
+    <div class="scoreline">맞힌 문제 <b>${quiz.score}</b> · 연속 정답 <b>${quiz.streak}</b></div>
+    <h3 class="qtext">${q.q}</h3>
+    <div id="area">${area}</div>
+    <div id="feedback"></div>
+    <div class="qnav">
+      <button class="link" id="quit">그만하고 결과 보기</button>
+      <button class="btn primary hidden" id="next">${quiz.idx+1<n?'다음 문제 →':'결과 보기 →'}</button>
+    </div>
+  </section>`;
+
+  if(q.k==='mc') app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickMC(+b.dataset.i));
+  if(q.k==='ox') app.querySelectorAll('.oxb').forEach(b=>b.onclick=()=>pickOX(b.dataset.v==='1'));
+  if(q.k==='sa'){
+    const inp=document.getElementById('saIn');
+    document.getElementById('saGo').onclick=submitSA;
+    inp.addEventListener('keyup',e=>{if(e.key==='Enter'&&!quiz.answered)submitSA();});
+    document.getElementById('hintBtn').onclick=()=>{document.getElementById('hintBox').textContent=hintOf(q);};
+    if(window.matchMedia&&window.matchMedia('(pointer:fine)').matches) inp.focus();
+  }
+  document.getElementById('next').onclick=next;
+  document.getElementById('quit').onclick=()=>{quiz.log.length?renderResult():renderSetup();};
+}
+
+function pickMC(i){
+  if(quiz.answered) return;
+  const q=quiz.list[quiz.idx]; if(!q.opts[i]) return;
+  const ok=q.opts[i].ok;
+  app.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.opts[j].ok)b.classList.add('right');else if(j===i)b.classList.add('wrong');});
+  judge(q,ok,q.opts[i].t);
+}
+function pickOX(v){
+  if(quiz.answered) return;
+  const q=quiz.list[quiz.idx]; const ok=(v===q.a);
+  app.querySelectorAll('.oxb').forEach(b=>{b.disabled=true;const bv=b.dataset.v==='1';if(bv===q.a)b.classList.add('right');else if(bv===v)b.classList.add('wrong');});
+  judge(q,ok,v?'O':'X');
+}
+function submitSA(){
+  if(quiz.answered) return;
+  const q=quiz.list[quiz.idx]; const inp=document.getElementById('saIn');
+  const val=inp.value.trim();
+  if(!val){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.placeholder='답을 입력한 뒤 제출하세요';return;}
+  const ok=checkSA(q,val);
+  inp.disabled=true; document.getElementById('saGo').disabled=true; document.getElementById('hintBtn').disabled=true;
+  inp.classList.add(ok?'right':'wrong');
+  judge(q,ok,val);
+}
+
+function judge(q,ok,user){
+  quiz.answered=true;
+  if(ok){quiz.score++;quiz.streak++;quiz.best=Math.max(quiz.best,quiz.streak);}else quiz.streak=0;
+  quiz.log.push({q,ok,user});
+  let w=loadWrong();
+  if(ok) w=w.filter(id=>id!==q.id); else w.push(q.id);
+  saveWrong(w);
+  document.getElementById('feedback').innerHTML=`
+    <div class="fb ${ok?'ok':'bad'}">
+      <div class="fbh">${ok?'정답입니다! 👍':'아쉬워요, 오답입니다.'}</div>
+      ${ok&&q.k!=='sa'?'':`<div class="ans">정답: <b>${answerText(q)}</b></div>`}
+      <div class="exp">${q.e}</div>
+      <div class="page">📖 교재 p.${q.p} 참고</div>
+    </div>`;
+  const nb=document.getElementById('next'); nb.classList.remove('hidden');
+  document.querySelector('.scoreline').innerHTML=`맞힌 문제 <b>${quiz.score}</b> · 연속 정답 <b>${quiz.streak}</b>`;
+  document.querySelector('.bar i').style.width=((quiz.idx+1)/quiz.list.length*100)+'%';
+  nb.focus({preventScroll:true});
+  const fb=document.getElementById('feedback'); if(fb.scrollIntoView) fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function next(){
+  if(!quiz||!quiz.answered) return;
+  if(quiz.idx+1<quiz.list.length){quiz.idx++;renderQ();window.scrollTo({top:0,behavior:'smooth'});}
+  else renderResult();
+}
+
+document.addEventListener('keydown',e=>{
+  if(!quiz||!document.getElementById('area')||e.isComposing) return;
+  const q=quiz.list[quiz.idx];
+  if(quiz.answered){ if(e.key==='Enter'){e.preventDefault();next();} return; }
+  if(q.k==='mc'&&/^[1-4]$/.test(e.key)) pickMC(+e.key-1);
+  else if(q.k==='ox'){
+    const k=e.key.toLowerCase();
+    if(k==='o'||k==='ㅐ') pickOX(true);
+    else if(k==='x'||k==='ㅌ') pickOX(false);
+  }
+});
+
+/* ===================== 결과 화면 ===================== */
+function renderResult(){
+  const total=quiz.log.length, sc=quiz.score, pct=total?Math.round(sc/total*100):0;
+  const msg = pct>=90?['완벽해요! 🎉','이 단원 개념은 거의 다 잡았어요. 심화(촘촘) 문항으로도 도전해 보세요.']
+            : pct>=70?['잘했어요! 👏','틀린 문제의 해설과 교재 쪽수만 다시 확인해 보세요.']
+            : pct>=50?['기본은 잡혔어요 💪','오답 해설을 읽고 「틀린 문제 다시 풀기」로 한 번 더 확인해 보세요.']
+            :['다시 한번 정리해 봐요 📚','시작 화면의 「핵심 개념 미리 보기」를 먼저 훑어본 뒤 다시 도전해 보세요.'];
+  const per={}; quiz.log.forEach(l=>{const t=l.q.t;per[t]=per[t]||{n:0,ok:0};per[t].n++;if(l.ok)per[t].ok++;});
+  const perLv={}; quiz.log.forEach(l=>{const v=l.q.lv;perLv[v]=perLv[v]||{n:0,ok:0};perLv[v].n++;if(l.ok)perLv[v].ok++;});
+  const wrongs=quiz.log.filter(l=>!l.ok);
+  const row=(name,o,color)=>{const p=Math.round(o.ok/o.n*100);return `<div class="tbrow"><span>${name}</span><div class="tbbar"><i style="width:${p}%;background:${color}"></i></div><span class="v">${o.ok}/${o.n}</span></div>`;};
+  app.innerHTML=`
+  <section class="card">
+    <div class="res-head">
+      <div class="ring" style="--p:${pct}"><div><div><b>${pct}</b><span> 점</span><br><span>${sc} / ${total}</span></div></div></div>
+      <div class="res-msg"><h3>${msg[0]}</h3><p>${msg[1]}</p><p style="margin-top:6px">최고 연속 정답: <b style="color:var(--ink)">${quiz.best}</b>문항</p></div>
+    </div>
+    <div class="tb">
+      <h2 class="sec">단원별 정답률</h2>
+      ${Object.keys(TOPICS).filter(k=>per[k]).map(k=>row(TOPICS[k].name,per[k],TOPICS[k].color)).join('')}
+      ${Object.keys(perLv).length>1?`<h2 class="sec" style="margin-top:14px">난이도별 정답률</h2>${[1,2].filter(v=>perLv[v]).map(v=>row(LEVEL_NAME[v],perLv[v],v===1?'#1f6f4a':'#b45309')).join('')}`:''}
+    </div>
+    <div class="btns">
+      ${wrongs.length?'<button class="btn primary" id="retryWrong">틀린 문제 다시 풀기</button>':''}
+      <button class="btn" id="again">같은 조건으로 새 퀴즈</button>
+      <button class="btn" id="home">처음 화면</button>
+    </div>
+  </section>
+  ${wrongs.length?`
+  <section class="card">
+    <h2 class="sec">오답 정리 (${wrongs.length}문항) — 오답노트에 자동 저장됨</h2>
+    ${wrongs.map(l=>`
+      <div class="wrong-item" style="--c:${TOPICS[l.q.t].color}">
+        <div class="wq">${l.q.lv===2?'<span class="qtype lvl" style="margin-right:6px">심화</span>':''}${l.q.q}</div>
+        <div class="wa">내 답: <span class="mine">${esc(l.user)}</span> &nbsp;→&nbsp; 정답: <span class="cor">${answerText(l.q)}</span></div>
+        <div class="we">${l.q.e} <span class="tmeta">(교재 p.${l.q.p})</span></div>
+      </div>`).join('')}
+  </section>`:''}`;
+  const rw=document.getElementById('retryWrong');
+  if(rw) rw.onclick=()=>startQuiz(shuffle(wrongs.map(l=>BYID[l.q.id])),'retry');
+  document.getElementById('again').onclick=()=>startQuiz(pickList(),'normal');
+  document.getElementById('home').onclick=renderSetup;
+  quiz=null;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderSetup();
+</script>
+</body>
+</html>
